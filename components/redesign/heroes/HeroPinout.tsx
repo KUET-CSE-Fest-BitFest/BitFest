@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { events, fest, money, SHOW_PRIZES } from "@/lib/fest";
-import ContestLink from "@/components/redesign/ui/ContestLink";
+import { categories, fest } from "@/lib/fest";
 import ChipGlow, { type GlowId } from "./ChipGlow";
 import WarmLight from "./rebrand/WarmLight";
 import PoolOdometer from "./PoolOdometer";
-import PrizeStrip from "../gallery/PrizeStrip";
+import BitfestLogo from "@/components/redesign/ui/BitfestLogo";
+import FestTitle from "@/components/redesign/ui/FestTitle";
 import BottomLight from "./BottomLight";
 
 /* Hero: Pinout. The fest is one chip: a substrate with a machined metal lid and ten contest pins
@@ -15,20 +15,11 @@ import BottomLight from "./BottomLight";
 
 const SIDE = 20; // pins down each side
 const TOP = 18; // pins across top and bottom
-/** The contests in pin order, six down each side; AI-Driven Solutions (the longest name) closes the
-    right side. The ICT Olympiad (for school students) has its own pin at the foot of the chip. */
-const BOTTOM = events.find((e) => e.slug === "ict-olympiad")!;
-const ORDER = [
-  "ai-hackathon", "imagine-ai", "project-showcase", "iupc", "3mt", "it-case", // left
-  "ctf", "datathon", "lfr", "soccer-bot", "gaming", "ai-solutions", // right
-];
-const PINS = ORDER.map((slug) => events.find((e) => e.slug === slug)!);
-/** Names set on two lines in the hero. */
-const PIN_NAME: Record<string, string> = { "it-case": "Tech Business Case\nCompetition" };
-const PER = Math.floor(PINS.length / 2); // contests down the left side; the rest go down the right
-const BI = PINS.length; // the bottom pin's index in the active cycle
-/** Where on its side contest i sits: each side spreads its own contests over the full height, so the
-    two columns start and end level even when one has a contest more (13 = 7 + 6). */
+/** The 9 categories as pins, four down the left and five down the right in the proposal's order. They are labels, not
+    links: the contests themselves are in the side panel. */
+const PINS = categories.map((c, i) => ({ ...c, slug: `cat-${i}` }));
+const PER = Math.floor(PINS.length / 2); // categories down the left side; the rest go down the right
+/** Where on its side pin i sits: each side spreads its own pins over the full height. */
 const slot = (i: number) => {
   const left = i < PER;
   const count = left ? PER : PINS.length - PER;
@@ -90,20 +81,21 @@ function LidLight({ kind }: { kind: Exclude<LidId, "metal" | "live"> }) {
   );
 }
 
-export default function HeroPinout({ glow = "orbit", seat = "float", lid = "metal" }: { glow?: GlowId; seat?: SeatId; lid?: LidId }) {
+/** `side`: the page has the side panel on wide screens (no top bar), so the hero needs less room at the top. */
+export default function HeroPinout({ glow = "orbit", seat = "float", lid = "metal", side = false }: { glow?: GlowId; seat?: SeatId; lid?: LidId; side?: boolean }) {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const hold = useRef(false);
   const sec = useRef<HTMLElement>(null);
   // A hovered contest swings the live lid's light out toward that pin.
   const focus: [number, number] | null =
-    hovered === null ? null : hovered === BI ? [0.5, 1.3] : [hovered < PER ? -0.25 : 1.25, (7 + (86 * slot(hovered)) / (SIDE - 1) - 10.5) / 79];
+    hovered === null ? null : [hovered < PER ? -0.25 : 1.25, (7 + (86 * slot(hovered)) / (SIDE - 1) - 10.5) / 79];
 
   // Step through the pins; pause while a label is hovered or focused.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      if (!hold.current) setActive((a) => (a + 1) % events.length);
+      if (!hold.current) setActive((a) => (a + 1) % PINS.length);
     }, 2600);
     return () => window.clearInterval(id);
   }, []);
@@ -115,7 +107,7 @@ export default function HeroPinout({ glow = "orbit", seat = "float", lid = "meta
   };
 
   return (
-    <section ref={sec} id="hero" aria-label={`${fest.name} ${fest.year}`} className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 pb-8 pt-[88px] md:px-14 lg:h-[100svh] lg:min-h-[680px]">
+    <section ref={sec} id="hero" aria-label={`${fest.name} ${fest.year}`} className={`relative flex min-h-[100svh] flex-col overflow-hidden px-6 pb-8 pt-[88px] md:px-14 lg:h-[100svh] lg:min-h-[680px] ${side ? "lg:pb-[32px] lg:pt-[100px]" : ""}`}>
       <div aria-hidden className="hero-stage-bg pointer-events-none absolute inset-0" />
       <div aria-hidden className="hero-dots pointer-events-none absolute inset-0" />
       <div aria-hidden className="hero-noise pointer-events-none absolute inset-0" />
@@ -124,9 +116,9 @@ export default function HeroPinout({ glow = "orbit", seat = "float", lid = "meta
 
       <div className="relative mx-auto flex w-full max-w-[1332px] flex-1 flex-col">
 
-        <div className="relative my-6 flex flex-1 flex-col items-center justify-center gap-6 lg:mb-10 lg:mt-0 lg:gap-5">
-          {/* 3 · The motto, above the chip in the accent. */}
-          <p className="hero-in rd-motto relative z-[5] text-balance text-center text-[clamp(17px,5vw,21px)] font-semibold leading-[1.25] tracking-[-0.02em] lg:text-[clamp(19px,1.55vw,25px)]" style={{ animationDelay: "0.1s" }}>AI for Mankind, Society and the<br />Sustainable Development</p>
+        <div className="hero-group relative my-6 flex flex-1 flex-col items-center justify-center gap-4 lg:my-0 lg:gap-4">
+          {/* The fest's name as the headline, and the motto under it, above the chip. */}
+          <FestTitle />
           <div className="chip relative">
             {/* What the chip sits in, and the light. */}
             {seat === "socket" && (
@@ -175,14 +167,6 @@ export default function HeroPinout({ glow = "orbit", seat = "float", lid = "meta
                 </div>
               );
             })}
-            {/* The ICT Olympiad's pin, straight down from the middle of the chip's foot. */}
-            <span
-              aria-hidden
-              className={`lead-in absolute left-1/2 z-[4] w-px -translate-x-1/2 origin-top transition-colors duration-300 ${active === BI ? "bg-orange" : "bg-white/15"}`}
-              style={{ top: "100%", height: "24px", animationDelay: "0.2s" }}
-            >
-              <span className={`absolute -bottom-[2px] left-1/2 h-[5px] w-[5px] -translate-x-1/2 rounded-full transition-[background-color,box-shadow] duration-300 ${active === BI ? "bg-orange shadow-[0_0_10px_color-mix(in_oklab,var(--color-orange)_80%,transparent)]" : "bg-white/30"}`} />
-            </span>
 
             {/* Substrate, via ring, capacitors. */}
             <div aria-hidden className={`absolute inset-0 z-[3] ${seat === "dissolve" ? "seat-dissolve-mask" : ""}`}>
@@ -214,12 +198,10 @@ export default function HeroPinout({ glow = "orbit", seat = "float", lid = "meta
                 ) : (
                   <LidLight kind={lid} />
                 )}
-                {/* 1 · The main title in the middle. 2 · The prize pool along the foot of the lid. */}
-                <h1 className="relative z-[4] whitespace-nowrap text-[21cqi] font-semibold leading-[0.92] tracking-[-0.045em]">
-                  <span className="lx-ink-warm">{fest.name}</span>
-                  <br />
-                  <span className="lx-ink-warm">{fest.year}</span>
-                </h1>
+                {/* 1 · The BitFest logo in the middle. 2 · The prize pool along the foot of the lid. */}
+                <span className="relative z-[4] block w-[54cqi] [filter:drop-shadow(0_6px_18px_rgba(3,10,20,0.55))]">
+                  <BitfestLogo className="h-auto w-full" />
+                </span>
                 <p className="absolute inset-x-0 bottom-[7%] z-[4] whitespace-nowrap text-[5.4cqi] font-medium tracking-[-0.01em] text-cream/85 [filter:drop-shadow(0_2px_6px_rgba(3,10,20,0.9))_drop-shadow(0_0_18px_rgba(3,10,20,0.65))]">
                   {/* The prize pool stays on the chip even while the rest of the prize money is hidden. */}
                   <PoolOdometer value={`${fest.prizePool} BDT`} className="text-[1.3em] font-semibold tracking-[-0.025em]" /> prize pool
@@ -248,55 +230,31 @@ export default function HeroPinout({ glow = "orbit", seat = "float", lid = "meta
               </>
             )}
 
-            {/* Pin labels (desktop). */}
+            {/* Pin labels (desktop): the category, with how many contests it holds. Not links. */}
             <ul className="hidden lg:block">
-              {PINS.map((e, i) => {
+              {PINS.map((c, i) => {
                 const left = i < PER;
                 const on = active === i;
                 return (
                   <li
-                    key={e.slug}
+                    key={c.slug}
                     className="hero-in absolute -translate-y-[9px]"
                     style={{ animationDelay: `${0.12 + (i % PER) * 0.03}s`, top: yOf(slot(i)), ...(left ? { right: "calc(100% + var(--pin) + var(--lead) + 14px)" } : { left: "calc(100% + var(--pin) + var(--lead) + 14px)" }) }}
+                    onPointerEnter={() => pick(i)}
+                    onPointerLeave={() => pick(-1)}
                   >
-                    <ContestLink
-                      e={e}
-                      onPointerEnter={() => pick(i)}
-                      onPointerLeave={() => pick(-1)}
-                      onFocus={() => pick(i)}
-                      onBlur={() => pick(-1)}
-                      className={`relative flex w-max max-w-[250px] flex-col ${left ? "items-end text-right" : "items-start text-left"}`}
-                    >
-                      {/* The name, with its category and day under it; the lit pin turns both green. */}
-                      <span className={`pin-name whitespace-pre-line text-balance text-[15px] font-semibold leading-[1.2] transition-colors ${on ? "text-orange" : "text-cream-hi"}`}>{PIN_NAME[e.slug] ?? e.name}</span>
-                      <span className={`pin-sub mt-0.5 whitespace-nowrap text-[12px] tabular-nums transition-colors ${on ? "text-orange/85" : "text-dim"}`}>{SHOW_PRIZES ? `${e.day} · ${money(e.pool)} BDT` : e.day === "Online" ? `${e.kind} · online` : `${e.kind} · ${e.day}`}</span>
-                    </ContestLink>
+                    <span className={`relative flex w-max max-w-[250px] flex-col ${left ? "items-end text-right" : "items-start text-left"}`}>
+                      <span className={`pin-name text-[16px] font-semibold leading-[1.2] transition-colors ${on ? "text-orange" : "text-cream-hi"}`}>{c.name}</span>
+                      <span className={`mt-0.5 whitespace-nowrap text-[12px] tabular-nums transition-colors ${on ? "text-orange/85" : "text-dim"}`}>{c.events.length} {c.events.length === 1 ? "contest" : "contests"}</span>
+                    </span>
                   </li>
                 );
               })}
-              {/* The ICT Olympiad, under the chip. */}
-              <li className="hero-in absolute left-1/2 -translate-x-1/2" style={{ animationDelay: "0.25s", top: "calc(100% + 31px)" }}>
-                <ContestLink
-                  e={BOTTOM}
-                  onPointerEnter={() => pick(BI)}
-                  onPointerLeave={() => pick(-1)}
-                  onFocus={() => pick(BI)}
-                  onBlur={() => pick(-1)}
-                  className="relative flex w-max flex-col items-center text-center"
-                >
-                  <span className={`pin-name text-[15px] font-semibold leading-[1.2] transition-colors ${active === BI ? "text-orange" : "text-cream-hi"}`}>{BOTTOM.name}</span>
-                  <span className={`pin-sub mt-0.5 whitespace-nowrap text-[12px] tabular-nums transition-colors ${active === BI ? "text-orange/85" : "text-dim"}`}>{BOTTOM.kind} · {BOTTOM.day} · school students</span>
-                </ContestLink>
-              </li>
             </ul>
           </div>
         </div>
 
         {/* The Explore and Facebook buttons are off for now (HeroActions in ./shared). */}
-      </div>
-      {/* Prize night from BitFest 2025, drifting along the foot of the hero, edge to edge. */}
-      <div className="hero-in relative z-[5] -mx-6 mt-6 md:-mx-14 lg:mt-5" style={{ animationDelay: "0.2s" }}>
-        <PrizeStrip variant="hero" />
       </div>
     </section>
   );

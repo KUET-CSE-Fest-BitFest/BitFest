@@ -1,4 +1,4 @@
-// Fest-wide facts and the 13 competitions in 8 categories, from the BitFest 4.0 sponsorship proposal
+// Fest-wide facts and the 14 competitions in 9 categories, from the BitFest 4.0 sponsorship proposal
 // (final, Dept. of CSE, KUET, November 2026): dates, formats, team sizes, fees, prize money and the
 // organizing clubs. Venues are not in it ("final clock times and venues are published with each
 // event's rulebook"). Prize money is kept here but hidden on the site (SHOW_PRIZES).
@@ -9,13 +9,13 @@ export const fest = {
   year: "4.0",
   edition: "4th KUET CSE Innovation Festival",
   kicker: "4th KUET CSE Innovation Festival",
-  motto: "AI for Mankind, Society and the Sustainable Development",
-  blurb: "13 competitions in 8 categories: artificial intelligence, innovation, programming, research, cybersecurity, entrepreneurship, robotics and gaming. Online rounds in January, then two days of finals on the KUET campus, Khulna.",
+  motto: "AI for Humanity, Society, and Sustainable Development",
+  blurb: "14 competitions in 9 categories: artificial intelligence, innovation, programming, AI and ICT olympiads, research, cybersecurity, entrepreneurship, robotics and gaming. Online rounds in January, then two days of finals on the KUET campus, Khulna.",
   dates: "5–6 February 2027",
   venue: "KUET campus, Khulna",
-  /** The total shown on the hero chip. The final proposal totals BDT 8,10,000 across the 13
-      competitions; the organizers chose to show 700K on the site. */
-  prizePool: "700K",
+  /** The total shown on the hero chip: the updated proposal (December 2026) totals BDT 8,25,000
+      across the 14 competitions and headlines it as 800K+. */
+  prizePool: "800K",
   email: "csefest@kuet.ac.bd",
   phone: "+880 1723-593626",
   facebook: "https://www.facebook.com/BitFestCSE",
@@ -25,7 +25,7 @@ export const fest = {
     (csefest.kuet.ac.bd) still has the old cards until it pulls the cpanel branch. Switch back to a
     relative "/og/..." path once it does. `v` makes WhatsApp and Facebook fetch the new image instead
     of a cached old one; raise it whenever the cards are redrawn. */
-export const ogImage = (name: string) => `https://bitfest2027.vercel.app/og/${name}.jpg?v=3`;
+export const ogImage = (name: string) => `https://bitfest2027.vercel.app/og/${name}.jpg?v=5`;
 
 export type FestEvent = {
   slug: string;
@@ -39,7 +39,7 @@ export type FestEvent = {
   day: string;
   venue: string;
   pool: string;
-  /** The KUET club (or the BitFest team) that runs it. */
+  /** The KUET club (or the CSEFest team) that runs it, named as in the proposal. */
   club: string;
   team: string;
   fee: string;
@@ -50,22 +50,23 @@ export type FestEvent = {
 // Every contest has its own page at /events/<slug>.
 const E = (e: Omit<FestEvent, "venue" | "href"> & { href?: string }): FestEvent => ({ venue: "KUET campus", href: `/events/${e.slug}`, ...e });
 
-// In the proposal's order: 1 Artificial intelligence, 2 Innovation, 3 Programming, 4 Research,
-// 5 Cybersecurity, 6 Entrepreneurship, 7 Robotics, 8 Gaming. `onsite` is the capacity.
+// In the proposal's order (updated December 2026): 1 Artificial intelligence, 2 Innovation, 3 Programming,
+// 4 AI & ICT Olympiad, 5 Research, 6 Cybersecurity, 7 Entrepreneurship, 8 Robotics, 9 Gaming. `onsite` is the capacity.
 export const events: FestEvent[] = [
-  E({ slug: "ai-solutions", name: "AI-Driven Solutions for Bangladesh's Needs", short: "AI SOLUTIONS", kind: "Artificial intelligence", line: "Propose a practical AI solution to a real problem in Bangladesh, as a poster", day: "Online", pool: "20K", club: "IEEE Computer Society", team: "1", fee: "BDT 500 per person", onsite: "Open" }),
-  E({ slug: "ai-hackathon", name: "AI Hackathon", short: "AI HACK", kind: "Artificial intelligence", line: "Build a working AI solution in a day", day: "5 Feb", pool: "100K", club: "Bit2Byte", team: "3", fee: "Free prelim · BDT 2,500 onsite", onsite: "40 teams" }),
-  E({ slug: "imagine-ai", name: "Imagine the Future with AI", short: "IMAGINE AI", kind: "Artificial intelligence", line: "Write about how AI could change life, society and the world", day: "Online", pool: "10K", club: "BitFest team", team: "1", fee: "BDT 500 per person", onsite: "Open" }),
-  E({ slug: "project-showcase", name: "Project Showcase", short: "SHOWCASE", kind: "Innovation", line: "Exhibit working projects and prototypes", day: "5 Feb", pool: "50K", club: "HACK", team: "Up to 3", fee: "BDT 1,500", onsite: "35 teams" }),
-  E({ slug: "iupc", name: "IUPC", short: "IUPC", kind: "Programming", line: "Inter-University Programming Contest, ICPC rules", day: "6 Feb", pool: "170K", club: "SGIPC", team: "3 + coach", fee: "BDT 5,500", onsite: "140 teams" }),
-  E({ slug: "ict-olympiad", name: "ICT Olympiad", short: "ICT OLYMPIAD", kind: "Programming", line: "For school students: ICT, computing and logical problem-solving", day: "5 Feb", pool: "15K", club: "IEEE Computer Society", team: "1", fee: "BDT 350 per person", onsite: "100 students" }),
-  E({ slug: "3mt", name: "Three-Minute Thesis", short: "3MT", kind: "Research", line: "Your research in three minutes, for a non-specialist audience", day: "6 Feb", pool: "40K", club: "KMiNDS", team: "2", fee: "BDT 1,000", onsite: "30 teams" }),
-  E({ slug: "datathon", name: "Datathon", short: "DATATHON", kind: "Research", line: "Real datasets, an online preliminary, then the final", day: "6 Feb", pool: "100K", club: "KMiNDS", team: "3", fee: "BDT 1,000, paid at the preliminary", onsite: "30 teams" }),
-  E({ slug: "ctf", name: "Capture the Flag", short: "CTF", kind: "Cybersecurity", line: "Security challenges on a live scoreboard", day: "6 Feb", pool: "75K", club: "KCSC", team: "4", fee: "Free prelim · BDT 1,000 onsite", onsite: "40 teams" }),
-  E({ slug: "it-case", name: "Tech Business Case Competition", short: "BUSINESS CASE", kind: "Entrepreneurship", line: "Analyse a technology business case, then defend your strategy", day: "6 Feb", pool: "100K", club: "BitFest team", team: "3", fee: "BDT 1,000", onsite: "10 teams" }),
-  E({ slug: "lfr", name: "Line-Following Robot", short: "LFR", kind: "Robotics", line: "Autonomous robots race a predefined track", day: "5 Feb", pool: "45K", club: "HACK", team: "3", fee: "BDT 2,000", onsite: "30 teams" }),
-  E({ slug: "soccer-bot", name: "Soccer Bot", short: "SOCCER BOT", kind: "Robotics", line: "Robot soccer, groups then knockouts", day: "5 Feb", pool: "45K", club: "HACK", team: "4", fee: "BDT 2,000", onsite: "30 teams" }),
-  E({ slug: "gaming", name: "Esports Gaming", short: "ESPORTS", kind: "Gaming", line: "Valorant, FIFA and Clash Royale", day: "5 Feb", pool: "40K", club: "BitFest team", team: "1–5", fee: "Valorant BDT 1,500 · FIFA 400 · Clash Royale 300", onsite: "80 entries" }),
+  E({ slug: "ai-solutions", name: "AI-Driven Solutions for Bangladesh’s Needs", short: "AI SOLUTIONS", kind: "Artificial intelligence", line: "Propose a practical AI solution to a real problem in Bangladesh, as a poster", day: "Online", pool: "20K", club: "IEEE Computer Society KUET Student Branch Chapter", team: "1", fee: "BDT 500 per person", onsite: "Open" }),
+  E({ slug: "ai-hackathon", name: "AI Hackathon", short: "AI HACK", kind: "Artificial intelligence", line: "Build a working AI solution in a day", day: "5 Feb", pool: "100K", club: "Bit2Byte (Software Research & Development Community of KUET)", team: "3", fee: "Free prelim · BDT 2,500 onsite", onsite: "40 teams" }),
+  E({ slug: "imagine-ai", name: "Imagine the Future with AI", short: "IMAGINE AI", kind: "Artificial intelligence", line: "Write about how AI could change life, society and the world", day: "Online", pool: "10K", club: "CSEFest team", team: "1", fee: "BDT 500 per person", onsite: "Open" }),
+  E({ slug: "project-showcase", name: "Project Showcase", short: "SHOWCASE", kind: "Innovation", line: "Exhibit working projects and prototypes", day: "5 Feb", pool: "50K", club: "Hardware Acceleration Club of KUET (HACK)", team: "Up to 3", fee: "BDT 1,500", onsite: "35 teams" }),
+  E({ slug: "iupc", name: "Inter-University Programming Contest (IUPC)", short: "IUPC", kind: "Programming", line: "University teams solve algorithmic problems under ICPC rules", day: "6 Feb", pool: "170K", club: "Special Group Interested in Programming Contest (SGIPC)", team: "3 + coach", fee: "BDT 5,500", onsite: "140 teams" }),
+  E({ slug: "inter-college-ai-ict-olympiad", name: "Inter-College AI & ICT Olympiad", short: "COLLEGE OLYMPIAD", kind: "AI & ICT Olympiad", line: "For college students: AI, ICT, computing and logical problem-solving", day: "5 Feb", pool: "15K", club: "IEEE Computer Society KUET Student Branch Chapter", team: "1", fee: "BDT 350 per person", onsite: "100 students" }),
+  E({ slug: "inter-school-ai-ict-olympiad", name: "Inter-School AI & ICT Olympiad", short: "SCHOOL OLYMPIAD", kind: "AI & ICT Olympiad", line: "For school students: AI, ICT, computing and logical problem-solving", day: "5 Feb", pool: "15K", club: "IEEE Computer Society KUET Student Branch Chapter", team: "1", fee: "BDT 350 per person", onsite: "100 students" }),
+  E({ slug: "3mt", name: "Three-Minute Thesis (3MT)", short: "3MT", kind: "Research", line: "Your research in three minutes, for a non-specialist audience", day: "6 Feb", pool: "40K", club: "Machine Intelligence and Data Science Community (KMiNDS)", team: "Up to 2", fee: "BDT 1,000", onsite: "30 teams" }),
+  E({ slug: "datathon", name: "Datathon", short: "DATATHON", kind: "Research", line: "Real datasets, an online preliminary, then the final", day: "6 Feb", pool: "100K", club: "Machine Intelligence and Data Science Community (KMiNDS)", team: "3", fee: "BDT 1,000, paid at the preliminary", onsite: "30 teams" }),
+  E({ slug: "ctf", name: "Capture the Flag (CTF)", short: "CTF", kind: "Cybersecurity", line: "Security challenges on a live scoreboard", day: "6 Feb", pool: "75K", club: "KUET Cyber Security Club (KCSC)", team: "4", fee: "Free prelim · BDT 1,000 onsite", onsite: "40 teams" }),
+  E({ slug: "it-case", name: "Tech Business Case Competition", short: "BUSINESS CASE", kind: "Entrepreneurship", line: "Analyse a technology business case, then defend your strategy", day: "6 Feb", pool: "100K", club: "CSEFest team", team: "3", fee: "BDT 1,000", onsite: "10 teams" }),
+  E({ slug: "lfr", name: "Line-Following Robot Competition (LFR)", short: "LFR", kind: "Robotics", line: "Autonomous robots race a predefined track", day: "5 Feb", pool: "45K", club: "Hardware Acceleration Club of KUET (HACK)", team: "3", fee: "BDT 2,000", onsite: "30 teams" }),
+  E({ slug: "soccer-bot", name: "Soccer Bot", short: "SOCCER BOT", kind: "Robotics", line: "Robot soccer, groups then knockouts", day: "5 Feb", pool: "45K", club: "Hardware Acceleration Club of KUET (HACK)", team: "4", fee: "BDT 2,000", onsite: "30 teams" }),
+  E({ slug: "gaming", name: "Esports Gaming", short: "ESPORTS", kind: "Gaming", line: "Valorant, FIFA and Clash Royale", day: "5 Feb", pool: "40K", club: "CSEFest team", team: "1–5", fee: "Valorant BDT 1,500 per team · FIFA BDT 400 · Clash Royale BDT 300 per person", onsite: "80 entries" }),
 ];
 
 /** The two online-only AI competitions (entries due 25 January, winners at the closing ceremony). */
@@ -75,7 +76,7 @@ export const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /** Every contest now has its own page; the 2025 pages stay mapped for any contest set back to "#". */
 const OLD: Record<string, string> = { iupc: "iupc", "ai-hackathon": "hackathon", lfr: "lfr", "project-showcase": "project-showcase", gaming: "gaming", "it-case": "it-case" };
-export const oldSite = (slug: string) => (OLD[slug] ? `https://bitfest2025.netlify.app/${OLD[slug]}` : "/#schedule");
+export const oldSite = (slug: string) => (OLD[slug] ? `https://bitfest2025.netlify.app/${OLD[slug]}` : "/");
 /** Contest pages are not public yet: contest names keep their hover but do not link anywhere. Set to
     true when the pages are ready and every contest name links to its page again. */
 export const CONTEST_PAGES_LIVE = true;
@@ -88,9 +89,20 @@ export const PRIZES_ANNOUNCED = false;
 /** A contest's prize amount ready to show ("175K"), or "??" until those are announced. */
 export const money = (amount: string) => (PRIZES_ANNOUNCED ? amount : "??");
 /** The fest in one line, for search results and link previews. */
-export const festDescription = `13 competitions in 8 categories: artificial intelligence, innovation, programming, research, cybersecurity, entrepreneurship, robotics and gaming. ${fest.dates} at KUET, Khulna.${SHOW_PRIZES ? ` ${fest.prizePool} BDT in prizes.` : ""}`;
+export const festDescription = `14 competitions in 9 categories: artificial intelligence, innovation, programming, AI and ICT olympiads, research, cybersecurity, entrepreneurship, robotics and gaming. ${fest.dates} at KUET, Khulna.${SHOW_PRIZES ? ` ${fest.prizePool} BDT in prizes.` : ""}`;
 
 export const eventHref = (e: FestEvent) => (e.href !== "#" ? e.href : oldSite(e.slug));
+/** The 9 categories, in the proposal's order, each with its contests (also in order). Category names
+    are headings only: they have no page of their own. */
+const CATEGORY_NAME: Record<string, string> = {
+  "Artificial intelligence": "Artificial Intelligence", Innovation: "Innovation", Programming: "Programming", "AI & ICT Olympiad": "AI & ICT Olympiad", Research: "Research",
+  Cybersecurity: "Cybersecurity", Entrepreneurship: "Entrepreneurship", Robotics: "Robotics", Gaming: "Gaming",
+};
+export const categories: { name: string; events: FestEvent[] }[] = [...new Set(events.map((e) => e.kind))].map((kind) => ({
+  name: CATEGORY_NAME[kind] ?? kind,
+  events: events.filter((e) => e.kind === kind),
+}));
+
 export const isExternal = (e: FestEvent) => e.href === "#" && Boolean(OLD[e.slug]);
 
 // The roadmap: registration 7 Dec 2026 – 19 Jan 2027, online rounds 20–29 Jan (online-only entries due
@@ -119,7 +131,8 @@ export const schedule: Record<string, Milestone[]> = {
   ],
   "project-showcase": [REG, { kind: "final", from: 60, label: "Exhibition and judging, 10 am – 5 pm" }],
   iupc: [REG, { kind: "final", from: 60, to: 61, label: "Mock contest Fri 3 pm, main contest Sat (5 hours)" }],
-  "ict-olympiad": [REG, { kind: "final", from: 60, label: "Olympiad, 10 am – 12 pm" }],
+  "inter-college-ai-ict-olympiad": [REG, { kind: "final", from: 60, label: "Olympiad, 10 am – 12 pm" }],
+  "inter-school-ai-ict-olympiad": [REG, { kind: "final", from: 60, label: "Olympiad, 10 am – 12 pm" }],
   "3mt": [REG, { kind: "final", from: 61, label: "Presentations, 10 am – 3 pm" }],
   datathon: [
     REG,
@@ -178,13 +191,13 @@ export const sponsors: { name: string; note?: string }[] = [
   { name: "Jamuna TV", note: "Media partner" },
 ];
 
-// The KUET clubs and societies (and the BitFest team) that run the contests.
+// The KUET clubs and societies (and the CSEFest team) that run the contests, as the proposal names them.
 export const clubs = [
-  { name: "SGIPC", runs: "Inter-University Programming Contest" },
-  { name: "IEEE Computer Society", runs: "AI-Driven Solutions for Bangladesh's Needs, ICT Olympiad" },
-  { name: "Bit2Byte", runs: "AI Hackathon" },
-  { name: "KMiNDS", runs: "Three-Minute Thesis, Datathon" },
-  { name: "HACK", runs: "Project Showcase, Line-Following Robot Competition, Soccer Bot" },
-  { name: "KCSC", runs: "Capture the Flag" },
-  { name: "BitFest team", runs: "Imagine the Future with AI, Tech Business Case Competition, Esports Gaming" },
+  { name: "Special Group Interested in Programming Contest (SGIPC)", runs: "Inter-University Programming Contest (IUPC)" },
+  { name: "IEEE Computer Society KUET Student Branch Chapter", runs: "AI-Driven Solutions for Bangladesh’s Needs, Inter-College AI & ICT Olympiad, Inter-School AI & ICT Olympiad" },
+  { name: "Bit2Byte (Software Research & Development Community of KUET)", runs: "AI Hackathon" },
+  { name: "Machine Intelligence and Data Science Community (KMiNDS)", runs: "Three-Minute Thesis (3MT), Datathon" },
+  { name: "Hardware Acceleration Club of KUET (HACK)", runs: "Project Showcase, Line-Following Robot Competition (LFR), Soccer Bot" },
+  { name: "KUET Cyber Security Club (KCSC)", runs: "Capture the Flag (CTF)" },
+  { name: "CSEFest team", runs: "Imagine the Future with AI, Tech Business Case Competition, Esports Gaming" },
 ];

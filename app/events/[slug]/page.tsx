@@ -1,39 +1,12 @@
-import type { ComponentType } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import EventPageLayout from "@/components/event/EventPageLayout";
 import { events, fest, CONTEST_PAGES_LIVE, ogImage } from "@/lib/fest";
 import { eventPages } from "@/lib/eventPages";
-import IupcHero from "@/components/contests/IupcHero";
-import AiHackathonHero from "@/components/contests/AiHackathonHero";
-import DatathonHero from "@/components/datathon/Hero";
-import ThesisHero from "@/components/contests/ThesisHero";
-import ShowcaseHero from "@/components/contests/ShowcaseHero";
-import LfrHero from "@/components/contests/LfrWaterfallHero";
-import SoccerHero from "@/components/soccer/Hero";
-import CtfHero from "@/components/contests/CtfHero";
-import CaseHero from "@/components/contests/CaseHero";
-import GamingHero from "@/components/contests/GamingHero";
-import AiSolutionsHero from "@/components/contests/AiSolutionsHero";
-import ImagineAiHero from "@/components/contests/ImagineAiHero";
-import IctOlympiadHero from "@/components/contests/IctOlympiadHero";
+import EventHero from "@/components/event/EventHero";
 
-// Each contest's own live hero; the rest of the page is shared.
-const HEROES: Record<string, ComponentType> = {
-  iupc: IupcHero,
-  "ai-hackathon": AiHackathonHero,
-  datathon: DatathonHero,
-  "3mt": ThesisHero,
-  "project-showcase": ShowcaseHero,
-  lfr: LfrHero,
-  "soccer-bot": SoccerHero,
-  ctf: CtfHero,
-  "it-case": CaseHero,
-  gaming: GamingHero,
-  "ai-solutions": AiSolutionsHero,
-  "imagine-ai": ImagineAiHero,
-  "ict-olympiad": IctOlympiadHero,
-};
+// The contest heroes with live scenes (components/contests, soccer, datathon) are off for now: every
+// contest page opens with the same plain title block.
 
 /** Contests with their own social card in public/og; the rest use the festival's. */
 const OG = new Set(events.map((e) => e.slug));
@@ -67,7 +40,6 @@ export default async function ContestPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const e = events.find((x) => x.slug === slug);
   const page = eventPages[slug];
-  const Hero = HEROES[slug];
-  if (!e || !page || !Hero) notFound();
-  return <EventPageLayout page={page} name={e.name} hero={<Hero />} />;
+  if (!e || !page) notFound();
+  return <EventPageLayout page={page} name={e.name} hero={<EventHero slug={slug} lead={page.about.split(/(?<=\.)\s/)[0]} registerHref={page.registerHref} rulebookHref={page.rulebookHref} scene={null} />} />;
 }

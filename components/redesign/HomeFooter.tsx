@@ -52,7 +52,7 @@ export default function HomeFooter() {
   }, []);
 
   const cols = [
-    { h: "Fest", l: [["Key dates", "/#schedule"], ["Gallery", "/#gallery"], ["Partners", "/#partners"]] },
+    { h: "Fest", l: [["Gallery", "/#gallery"], ["Partners", "/#partners"]] },
     // Contest names link to their pages once those are public; until then they only light on hover.
     { h: "Contests", l: events.map((e) => [e.name, CONTEST_PAGES_LIVE ? eventHref(e) : "", isExternal(e) ? "ext" : ""]) },
     { h: "Contact", l: [[fest.email, `mailto:${fest.email}`, ""], [fest.phone, `tel:${fest.phone.replace(/[^+\d]/g, "")}`, ""], ["Facebook", fest.facebook, "ext"], ["KUET, Khulna 9203", "https://www.kuet.ac.bd", "ext"]] },
@@ -66,11 +66,11 @@ export default function HomeFooter() {
           <div className="fr-word">
             <TraceWordmark look="chamfer" className="relative h-[clamp(84px,15vw,250px)]" />
           </div>
-          <div className="fr-cols grid gap-10 border-t border-rim/12 pt-10 md:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
+          <div className="fr-cols grid gap-10 border-t border-rim/12 pt-10 md:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
             <div className="flex flex-col gap-4">
               <span className="text-xl font-bold tracking-[0.04em]">BITFEST<span className="text-orange"> 4.0</span></span>
               <p className="max-w-[320px] leading-relaxed text-soft">
-                The 4th KUET CSE Innovation Festival. Organised by the Department of Computer Science and Engineering, KUET, Khulna.
+                The 4th KUET CSE Innovation Festival. Organised by the CSE Association, Department of Computer Science and Engineering, KUET, Khulna.
               </p>
             </div>
             {cols.map((c) => (
@@ -87,7 +87,7 @@ export default function HomeFooter() {
             ))}
           </div>
           <div className="fr-cols flex flex-wrap justify-between gap-4 border-t border-rim/12 pt-6 text-[14px] text-cream/60">
-            <span>© 2027 BitFest · Department of CSE, KUET</span>
+            <span>© 2027 BitFest · CSE Association, Department of CSE, KUET</span>
           </div>
         </div>
       </div>

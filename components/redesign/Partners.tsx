@@ -18,13 +18,13 @@ export default function Partners() {
     <section id="partners" aria-labelledby="partners-h" className="relative scroll-mt-20 py-20 md:py-36">
       <div className="mx-auto max-w-[1440px] px-6 md:px-14">
         <div id="partners-h">
-          <SectionHead n="03" label="Partners" title="Backed by industry" sub="The sponsors and media partner of BitFest 2025, the last edition. It drew 4,000 participants from 100 universities and 7,000 visitors." />
+          <SectionHead n="02" label="Partners" title="Backed by industry" sub="The sponsors and media partner of BitFest 2025, the last edition. It drew over 2,000 participants from 100 universities and 7,000 visitors." />
         </div>
         <div className="lidx relative mt-14 rounded-[20px]">
           <span className="lx lx-rim" />
           <ul className="relative z-[4] grid grid-cols-2 gap-px bg-rim/9 lg:grid-cols-3">
             {sponsors.map((s, i) => (
-              <li key={s.name} data-reveal className="relative flex min-h-[124px] flex-col justify-between gap-4 overflow-hidden bg-bg p-5 last:col-span-2 md:p-7 lg:aspect-[16/8] lg:min-h-0 lg:last:col-span-1">
+              <li key={s.name} data-reveal className="relative flex min-h-[124px] flex-col justify-between gap-4 overflow-hidden bg-bg p-5 last:col-span-2 md:p-7 xl:aspect-[16/8] xl:min-h-0 lg:last:col-span-1">
                 {/* Signals on this cell's top and left edges. */}
                 <span aria-hidden className="grid-sig grid-sig-h" style={{ ["--d" as string]: `${H_DUR[i % 9]}s`, ["--delay" as string]: `${-(i * 1.7) % 6}s` }}><i /></span>
                 <span aria-hidden className="grid-sig grid-sig-v" style={{ ["--d" as string]: `${V_DUR[i % 9]}s`, ["--delay" as string]: `${-(i * 2.3) % 7}s` }}><i /></span>

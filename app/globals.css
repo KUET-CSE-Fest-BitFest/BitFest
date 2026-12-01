@@ -137,6 +137,15 @@ html.lenis body {
     aspect-ratio: 1.1;
   }
 }
+/* The headline, motto and chip are one group, centred in the hero. The chip's board reaches 16% of
+   the chip's height beyond it, top and bottom: the headline keeps just clear of it, and the group gets
+   the same room underneath, so the whole thing sits in the middle. */
+.hero-group { --chip-h: min(72vw, 340px); padding-bottom: calc(var(--chip-h) * 0.16); }
+@media (min-width: 1024px) {
+  /* Must match the redesign's .chip width (min-width 330px, aspect 1.1). */
+  .hero-group { --chip-h: calc(max(330px, min(38vw, calc(min(500px, (100svh - 460px) * 0.86) * 1.1))) / 1.1); }
+}
+.hero-group .hero-head { margin-bottom: calc(var(--chip-h) * 0.16 + 4px); }
 
 .chip-substrate {
   background: linear-gradient(135deg, #1a1719, #0c0a0c);
@@ -612,13 +621,13 @@ html.lenis body {
 .tl-dot { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffd2b4, #ff7a3d 58%, #a33a14); transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .tl-ring { position: absolute; inset: -1px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 122, 61, 0.9); opacity: 0; }
 .tl-lead { background: linear-gradient(90deg, rgba(255, 122, 61, 0.85), rgba(255, 122, 61, 0.15)); transform: scaleX(0); transform-origin: left; transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s; }
-.event-timeline .tl-text { opacity: 0.34; transition: opacity 0.5s ease; }
-.event-timeline .tl-when { color: var(--color-dim); transition: color 0.4s ease; }
+/* Every stage stays fully readable; only the pads and trace light up as you scroll. */
+.event-timeline .tl-text { opacity: 1; }
+.event-timeline .tl-when { color: var(--color-orange); }
 .event-timeline li[data-on="true"] .tl-pad { box-shadow: inset 0 0 0 1.5px rgba(255, 122, 61, 0.85), 0 0 14px rgba(255, 122, 61, 0.4); }
 .event-timeline li[data-on="true"] .tl-dot { transform: scale(1); }
 .event-timeline li[data-on="true"] .tl-ring { animation: tl-ring 1s ease-out 1; }
 .event-timeline li[data-on="true"] .tl-lead { transform: scaleX(1); }
-.event-timeline li[data-on="true"] .tl-text { opacity: 0.8; }
 .event-timeline li[data-on="true"] .tl-when { color: var(--color-orange); }
 .event-timeline li[data-current="true"] .tl-text { opacity: 1; }
 .event-timeline li[data-current="true"] .tl-pad { box-shadow: inset 0 0 0 1.5px #ff9a5a, 0 0 24px rgba(255, 122, 61, 0.7); }
@@ -859,13 +868,14 @@ button:hover > .faq-toggle[data-on="false"] { color: var(--color-ink); box-shado
    shared lights, rims, buttons and signals from those variables. */
 /* D · Slate: slate blue and emerald */
 :root:has(.rd-theme) {
-  --color-bg: #18283f; --color-panel: #1d304a; --color-ink: #f0f5f8; --color-soft: #b8c6d4;
-  --color-muted: #8a9bb0; --color-dim: #6e8197; --color-line: #253a56; --color-line-2: #344b6a;
+  /* Darkened 2026-11-30 (was bg #18283f, panel #1d304a, line #253a56, line-2 #344b6a). */
+  --color-bg: #0f1b2e; --color-panel: #142338; --color-ink: #f0f5f8; --color-soft: #b8c6d4;
+  --color-muted: #8a9bb0; --color-dim: #6e8197; --color-line: #1b2c45; --color-line-2: #283c5a;
   --color-orange: #22c55e; --color-cyan: #dbe7ee; --color-plum: #dbe7ee;
-  --color-cream: #dbe7ee; --color-cream-hi: #f0f7fa; --color-rim: #b7ebcb; --color-face: #122036;
+  --color-cream: #dbe7ee; --color-cream-hi: #f0f7fa; --color-rim: #b7ebcb; --color-face: #0b1628;
   --color-on-accent: #032912; --color-peach: #6ee7a0; --color-quote-rest: #bccad6;
   --color-accent-hi: #9ff0bd; --color-accent-deep: #11743a;
-  --rd-lid: #122036; --rd-board: #142238; --rd-sub1: #213551; --rd-sub2: #13213a;
+  --rd-lid: #0b1628; --rd-board: #0d192c; --rd-sub1: #182a43; --rd-sub2: #0c1729;
   --rd-ink2: #e5f2ec; --rd-ink3: #b8d8c8; --rd-ink4: #9cc6b2;
   --rd-acc-rgb: 34,197,94; --rd-ink-rgb: 232,240,245; --rd-pulse: #d1fae5;
   --rd-ramp: 0 #0d1a2c, 0.14 #13253d, 0.3 #193f5c, 0.44 #0f6560, 0.58 #15925a, 0.72 #22c55e, 0.86 #a2f0c0, 1 #f0fff5;
@@ -976,10 +986,18 @@ button:hover > .faq-toggle[data-on="false"] { color: var(--color-ink); box-shado
 :root:has(.rd-theme) .ts-shade { background: linear-gradient(to top, color-mix(in oklab, var(--color-bg) 45%, transparent), transparent); }
 /* Redesign hero: the chip gives up some height so the motto fits under it in one screen. */
 @media (min-width: 1024px) {
-  :root:has(.rd-theme) .chip { width: min(38vw, calc(min(500px, (100svh - 380px) * 0.86) * 1.1)); }
+  :root:has(.rd-theme) .chip { width: min(38vw, calc(min(500px, (100svh - 460px) * 0.86) * 1.1)); }
   :root:has(.rd-theme) .chip-span { width: max(330px, min(44vw, 640px)); }
 }
 /* The motto: an emerald-to-white sweep across the type. */
+/* Wide-screen top bar with the page links (EventSidebar). */
+.es-topnav { background: color-mix(in oklab, var(--rd-lid) 88%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-rim) 14%, transparent), 0 12px 30px -18px rgba(2, 8, 18, 0.9); }
+/* The hero motto is highlighted by a soft pool of green light behind the line that breathes slowly
+   (opacity only). The letters themselves stay sharp: a halo on them made the line harder to read. */
+.motto-glow { position: relative; isolation: isolate; }
+.motto-glow::before { content: ""; position: absolute; z-index: -1; inset: -40% -12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(34, 197, 94, 0.14), rgba(34, 197, 94, 0.05) 55%, transparent); animation: motto-breathe 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes motto-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .motto-glow::before { animation: none; } }
 .rd-motto { background: linear-gradient(100deg, var(--color-accent-hi) 0%, var(--color-orange) 45%, var(--color-cream-hi) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* Redesign nav: the Events panel rises and fades in; its rows follow one after another. */
 .ev-menu { transform: translate(-50%, 8px) scale(0.98); opacity: 0; pointer-events: none; visibility: hidden; transform-origin: 50% 0; transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.25s ease, visibility 0s linear 0.35s; }
@@ -1017,7 +1035,6 @@ button:hover > .faq-toggle[data-on="false"] { color: var(--color-ink); box-shado
 @media (min-width: 1024px) {
   /* As tall as the screen allows under the chip (which keeps a 330px floor), up to 236px. */
   :root:has(.rd-theme) .ps-hero .ps-tile { height: clamp(132px, calc(100svh - 588px), 228px); }
-  :root:has(.rd-theme) .chip { width: min(36vw, calc(min(480px, (100svh - 570px) * 0.86) * 1.1)); }
 }
 .ps-hero .ps-row { animation-duration: 120s; }
 
@@ -1175,27 +1192,3 @@ button:hover > .faq-toggle[data-on="false"] { color: var(--color-ink); box-shado
 @media (max-width: 1920px) { .pin-sub { display: none; } }
 @media (min-width: 1921px) { .pin-name { font-size: 17px; } }
 
-/* Circuit trace cursor (TraceCursor): only once a mouse has moved, so touch and keyboard keep the
-   normal pointer. The outer boxes move by transform; the inner ones change size and shape. */
-html.tc-on[data-tc="on"], html.tc-on[data-tc="on"] * { cursor: none !important; }
-.tc { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
-.tc-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tc-dot, .tc-pill { position: absolute; left: 0; top: 0; will-change: transform; }
-html:not([data-tc="on"]) .tc { opacity: 0; }
-.tc-dot i {
-  position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%;
-  background: #22c55e; transform: translate(-50%, -50%);
-  transition: width 0.2s cubic-bezier(0.2, 0.75, 0.2, 1), height 0.2s cubic-bezier(0.2, 0.75, 0.2, 1), border-radius 0.2s, opacity 0.2s, background 0.2s, box-shadow 0.2s;
-}
-.tc-dot[data-k="link"] i { width: 16px; height: 16px; background: rgba(34, 197, 94, 0.22); box-shadow: inset 0 0 0 1.5px #22c55e; }
-.tc-dot[data-k="text"] i { width: 2px; height: 22px; border-radius: 1px; }
-.tc-dot[data-k="view"] i, .tc-dot[data-k="drag"] i { opacity: 0; }
-.tc-dot[data-press="true"] i { width: 6px; height: 6px; }
-.tc-dot[data-press="true"][data-k="link"] i { width: 12px; height: 12px; }
-.tc-pill span {
-  position: absolute; left: 0; top: 0; padding: 7px 14px; border-radius: 999px;
-  background: #22c55e; color: #04210f; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
-  transform: translate(-50%, -50%) scale(0.4); opacity: 0;
-  transition: transform 0.25s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.2s;
-}
-.tc-pill[data-on="true"] span { transform: translate(-50%, -50%) scale(1); opacity: 1; }

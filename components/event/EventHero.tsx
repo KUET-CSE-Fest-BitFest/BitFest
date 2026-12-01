@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import BottomLight from "@/components/redesign/heroes/BottomLight";
 import { hasRulebook } from "@/lib/eventPages";
 import RegisterButton from "./RegisterButton";
+import FestTitle from "@/components/redesign/ui/FestTitle";
 
 /* Every contest page opens the same way, on the landing hero's ground: the dot field, grain, top
    light and the warm bottom-corner lights that follow the cursor. The title sits at the top; each
@@ -32,7 +33,7 @@ export default function EventHero({
   // With a panel under the buttons the hero may grow past one screen on very short phones, so the
   // panel is never cut; otherwise it is exactly one screen tall.
   return (
-    <section className={`relative flex flex-col overflow-hidden ${under ? "min-h-[max(100svh,640px)]" : "h-[100svh] min-h-[640px]"}`} aria-label={`${e.name}, ${fest.name} ${fest.year}`}>
+    <section className={`relative flex flex-col overflow-hidden ${under ? "min-h-[max(100svh,640px)]" : scene ? "h-[100svh] min-h-[640px]" : "pb-10 md:pb-12"}`} aria-label={`${e.name}, ${fest.name} ${fest.year}`}>
       <div aria-hidden className="hero-stage-bg pointer-events-none absolute inset-0" />
       <div aria-hidden className="hero-dots pointer-events-none absolute inset-0" />
       <div aria-hidden className="hero-noise pointer-events-none absolute inset-0" />
@@ -45,18 +46,17 @@ export default function EventHero({
           section stays a plain frame and the lights above stay pinned to the screen. */}
       {scene && <div className="absolute inset-0 [perspective:1400px]">{scene}</div>}
 
-      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 pt-[clamp(104px,15vh,150px)] text-center md:px-14">
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 pt-[clamp(96px,12vh,128px)] text-center md:px-14">
         {/* Over a live scene, the ground behind the copy sinks darker, so the words sit on a quiet patch
             (the scene's players are also kept out of this area). */}
         {scene && <div aria-hidden className="hero-copy-shade absolute inset-x-0 -bottom-[180px] -top-[120px] -z-10" />}
-        <p className="hero-in text-[15px] font-medium text-soft">
-          <span className="text-orange">{e.kind}</span> · {e.day === "Online" ? "Online, entries due 25 January" : `${e.day} on the KUET campus`}
-        </p>
+        {/* The landing page's title and motto, then the contest. */}
+        <FestTitle className="mb-8 lg:mb-10" />
         {/* Long names (over 20 characters) get a smaller size, so "AI-Driven Solutions for Bangladesh's Needs" fits a 320px phone. */}
-        <h1 className={`mt-4 text-balance font-semibold leading-[0.92] tracking-[-0.05em] ${e.name.length > 20 ? "text-[clamp(36px,min(8vw,11vh),108px)]" : "text-[clamp(60px,min(9vw,13vh),140px)]"}`}>
+        <h2 className={`text-balance font-semibold leading-[1] tracking-[-0.04em] ${e.name.length > 20 ? "text-[clamp(26px,7vw,34px)] lg:text-[clamp(30px,2.7vw,46px)]" : "text-[clamp(30px,9vw,40px)] lg:text-[clamp(34px,3.2vw,54px)]"}`}>
           <span className="lx-ink-warm">{e.name}</span>
-        </h1>
-        <p className="hero-in mt-6 max-w-[580px] text-lg leading-relaxed text-soft md:text-xl" style={{ animationDelay: "0.2s" }}>
+        </h2>
+        <p className="hero-in mt-5 max-w-[560px] text-[15px] leading-relaxed text-soft md:text-[17px]" style={{ animationDelay: "0.2s" }}>
           {lead}
         </p>
         <div className="hero-in pointer-events-auto mt-8 flex flex-wrap justify-center gap-3" style={{ animationDelay: "0.3s" }}>

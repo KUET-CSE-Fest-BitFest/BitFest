@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import TraceCursor from "@/components/ui/TraceCursor";
 import { festDescription, ogImage } from "@/lib/fest";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/",
-    images: [{ url: ogImage("home"), width: 1200, height: 630, alt: "BitFest 4.0, the 4th KUET CSE Innovation Festival: 13 competitions on 5–6 February 2027 at KUET, Khulna." }],
+    images: [{ url: ogImage("home"), width: 1200, height: 630, alt: "BitFest 4.0, the 4th KUET CSE Innovation Festival: 14 competitions on 5–6 February 2027 at KUET, Khulna." }],
   },
   twitter: { card: "summary_large_image", title, description, images: [ogImage("home")] },
 };
@@ -51,7 +50,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={geist.variable}>
       <body className="grain min-h-screen bg-bg text-ink">
         <SmoothScroll />
-        <TraceCursor />
         {children}
       </body>
     </html>

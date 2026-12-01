@@ -22,11 +22,12 @@ function Total({ total, active }: { total: number; active: boolean }) {
   // While the prize money is hidden (SHOW_PRIZES), the lid just says it is coming.
   if (!SHOW_PRIZES)
     return (
-      <li data-lid className="lidx relative flex min-h-[260px] flex-col justify-between gap-12 rounded-[18px] p-7 md:col-span-3 md:min-h-[320px] md:p-10">
-        <span className="podium-light lx lx-corner lx-tr lx-warm" style={{ width: "58%" }} />
+      <li data-lid className="lidx relative flex min-h-[150px] flex-col items-center justify-center gap-3 rounded-[18px] p-7 text-center md:col-span-3 md:min-h-[180px]">
+        {/* A still light: scaling it in made the browser redraw it mid-scroll, which read as a flicker. */}
+        <span className="lx lx-corner lx-tr lx-warm" style={{ width: "58%" }} />
         <span className="lx lx-rim" />
         <span className="relative z-[4] text-[13px] font-medium text-cream/80">Prize money</span>
-        <span className="lx-ink-warm relative z-[4] font-semibold leading-none tracking-[-0.05em] text-[clamp(56px,9vw,140px)]">Coming soon</span>
+        <span className="lx-ink-warm relative z-[4] font-semibold leading-none tracking-[-0.04em] text-[clamp(36px,4.4vw,64px)]">Coming soon</span>
       </li>
     );
   return (
@@ -91,10 +92,10 @@ export default function EventPrizes({ page }: { page: EventPage }) {
   }, []);
 
   return (
-    <section id="prizes" className="relative scroll-mt-20 overflow-hidden py-20 md:py-36">
+    <section id="prizes" className="relative scroll-mt-20 overflow-hidden py-14 md:py-20">
       <div aria-hidden className="hero-dots pointer-events-none absolute inset-0 opacity-50" />
-      <div className="relative mx-auto flex max-w-[1440px] flex-col gap-16 px-6 md:px-14">
-        <SectionHead n="02" eyebrow="Prize money" title={page.prizes.places && PRIZES_ANNOUNCED ? `BDT ${page.prizes.total},000 in prizes` : "Cash prizes for the best teams"} sub={SHOW_PRIZES ? page.prizes.note : undefined} />
+      <div className="relative mx-auto flex max-w-[1100px] flex-col gap-8 px-6 md:px-14">
+        <SectionHead n="05" eyebrow="Prize money" title={page.prizes.places && PRIZES_ANNOUNCED ? `BDT ${page.prizes.total},000 in prizes` : "Cash prizes for the winners"} sub={SHOW_PRIZES ? page.prizes.note : undefined} />
         <ol
           ref={(el) => { ref.current = el; listRef.current = el; }}
           data-in={arrived}

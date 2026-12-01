@@ -6,15 +6,15 @@ import SectionHead from "./SectionHead";
 
 export default function FinalCall() {
   return (
-    <div id="register" className="grid scroll-mt-28 gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+    <div id="register" className="grid scroll-mt-28 gap-10 2xl:grid-cols-[minmax(0,1fr)_auto] 2xl:items-end">
       <SectionHead
-        n="04"
+        n="03"
         label="Register"
         title="Choose your contest and register"
         sub="Registration opens soon and closes on 19 January 2027. Fees are per team or per person, and the AI Hackathon and Capture the Flag preliminaries are free to enter."
       />
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-        <Button href="#schedule">Choose your contest</Button>
+        <Button href="#hero">Choose your contest</Button>
         <TextLink href={fest.facebook} external>Follow on Facebook</TextLink>
       </div>
     </div>

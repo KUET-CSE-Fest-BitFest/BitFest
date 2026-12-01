@@ -33,13 +33,13 @@ const general: { q: string; a: string }[] = [
     ? [{
         q: "What can we win?",
         a: PRIZES_ANNOUNCED
-          ? "BDT 8,10,000 in cash prizes across the 13 competitions, from BDT 10,000 for Imagine the Future with AI to BDT 1,70,000 for IUPC."
-          : "BDT 8,10,000 in cash prizes across the 13 competitions. Each contest's split is announced with its rulebook.",
+          ? "BDT 8,25,000 in cash prizes across the 14 competitions, from BDT 10,000 for Imagine the Future with AI to BDT 1,70,000 for IUPC."
+          : "BDT 8,25,000 in cash prizes across the 14 competitions. Each contest's split is announced with its rulebook.",
       }]
     : []),
   {
     q: "Who organises BitFest?",
-    a: "The Department of Computer Science and Engineering at KUET. Each competition is run by a student club or society under faculty supervision: SGIPC runs IUPC; IEEE Computer Society AI-Driven Solutions and the ICT Olympiad; Bit2Byte the AI Hackathon; KMiNDS Three-Minute Thesis and the Datathon; HACK the Project Showcase, Line-Following Robot and Soccer Bot; KCSC Capture the Flag; and the BitFest team Imagine the Future with AI, the Tech Business Case Competition and Esports Gaming. Write to csefest@kuet.ac.bd.",
+    a: "The CSE Association, Department of Computer Science and Engineering, KUET. Each competition is run by a student club or society under faculty supervision: SGIPC runs IUPC; the IEEE Computer Society KUET Student Branch Chapter runs AI-Driven Solutions and the Inter-College and Inter-School AI & ICT Olympiads; Bit2Byte the AI Hackathon; KMiNDS Three-Minute Thesis and the Datathon; HACK the Project Showcase, Line-Following Robot Competition and Soccer Bot; KCSC Capture the Flag; and the CSEFest team Imagine the Future with AI, the Tech Business Case Competition and Esports Gaming. Write to csefest@kuet.ac.bd.",
   },
 ];
 

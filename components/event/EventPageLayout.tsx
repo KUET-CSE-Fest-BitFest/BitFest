@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import EventSidebar from "@/components/event/EventSidebar";
 import HomeFooter from "@/components/redesign/HomeFooter";
-import EventAbout from "@/components/event/EventAbout";
 import EventPrizes from "@/components/event/EventPrizes";
-import EventFaq from "@/components/event/EventFaq";
+import EventSteps from "@/components/event/EventSteps";
+import { EventEvaluation, EventGlance, EventWho } from "@/components/event/EventDetails";
 import EventCta from "@/components/event/EventCta";
 import { registerCta, type EventPage } from "@/lib/eventPages";
 
@@ -16,14 +16,18 @@ export default function EventPageLayout({ page, name, hero }: { page: EventPage;
       <EventSidebar slug={page.slug} register={{ href: registerCta(page.registerHref).href, label: registerCta(page.registerHref).label }} />
       {/* Wide screens: the page sits to the right of the side panel. */}
       <div className="lg:pl-[304px]">
-      <main className="rd-main relative z-10 bg-bg">
+      <main className="rd-main rd-main-home relative z-10 bg-bg">
         {/* The hero; contest links on the home page open these pages. */}
         <div id="hero">{hero}</div>
-        <EventAbout page={page} />
+        <EventGlance slug={page.slug} n="01" />
+        <EventWho slug={page.slug} n="02" />
+        <EventSteps page={page} n="03" />
+        <EventEvaluation slug={page.slug} n="04" />
         {/* While SHOW_PRIZES is off the prize section says "Coming soon". */}
         <EventPrizes page={page} />
-        <EventFaq name={name} faqs={page.faqs} />
-        <section className="relative pb-24 pt-4 md:pb-32">
+        {/* The organiser is named in At a glance ("Event organised by"); its own section is off. */}
+        {/* The questions section (EventFaq) is off the contest pages for now. */}
+        <section className="relative pb-10 pt-8 md:pb-12 md:pt-12">
           <div className="mx-auto max-w-[1440px] px-6 md:px-14">
             <EventCta page={page} />
           </div>

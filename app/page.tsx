@@ -17,7 +17,7 @@ const festJsonLd = {
   "@type": "Event",
   name: "BitFest 4.0 · 4th KUET CSE Innovation Festival",
   description:
-    "13 competitions in 8 categories: artificial intelligence, innovation, programming, research, cybersecurity, entrepreneurship, robotics and gaming, at KUET, Khulna.",
+    "14 competitions in 9 categories: artificial intelligence, innovation, programming, AI and ICT olympiads, research, cybersecurity, entrepreneurship, robotics and gaming, at KUET, Khulna.",
   startDate: "2027-02-05",
   endDate: "2027-02-06",
   eventStatus: "https://schema.org/EventScheduled",
@@ -54,7 +54,7 @@ export default function Home() {
   return (
     <div className="rd-theme contents">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(festJsonLd) }} />
-      <HomePage hero={<HeroPinout glow="orbit" seat="board" lid="live" />} />
+      <HomePage nav="side" hero={<HeroPinout glow="orbit" seat="board" lid="live" side />} />
     </div>
   );
 }

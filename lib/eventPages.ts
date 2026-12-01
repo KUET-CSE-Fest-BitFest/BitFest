@@ -92,7 +92,7 @@ export const eventPages: Record<string, EventPage> = {
     slug: "imagine-ai",
     description: "Imagine the Future with AI at BitFest 4.0: an individual online writing competition. Entries are due on 25 January 2027; winners are announced on 6 February.",
     lead: "Imagine what AI could do beyond today and write it down. An individual online writing competition: entries are due on 25 January, and the winners are announced at the closing ceremony on 6 February.",
-    about: "Participants envision futuristic AI applications and present creative ideas on how artificial intelligence could transform human life, society and the world beyond today's technological capabilities. It runs online as an individual writing competition, organised by the BitFest team: entries are due by 25 January 2027, and the winners are announced at the closing ceremony on Saturday, 6 February.",
+    about: "Participants envision futuristic AI applications and present creative ideas on how artificial intelligence could transform human life, society and the world beyond today's technological capabilities. It runs online as an individual writing competition, organised by the CSEFest team: entries are due by 25 January 2027, and the winners are announced at the closing ceremony on Saturday, 6 February.",
     points: [
       { t: "Imagine", d: "An AI future beyond what exists today." },
       { t: "Reason", d: "How it could change life, society and the world." },
@@ -189,14 +189,47 @@ export const eventPages: Record<string, EventPage> = {
     registerHref: "#", // [REGISTRATION FORM URL]
     rulebookHref: "#", // [RULEBOOK PDF URL]
   },
-  "ict-olympiad": {
-    slug: "ict-olympiad",
-    description: "The ICT Olympiad at BitFest 4.0: school students compete individually on ICT, computing fundamentals and logical problem-solving at KUET on 5 February.",
-    lead: "For school students. Compete on information and communication technology, computing fundamentals and logical problem-solving: two hours on Friday, 5 February.",
-    about: "School students compete individually on information and communication technology, computing fundamentals and logical problem-solving. Organised by the IEEE Computer Society, it is held onsite at KUET on Friday, 5 February, from 10 am to 12 pm, for up to 100 students. Ranking is by score on the olympiad paper, with ties broken by completion time.",
+  "inter-college-ai-ict-olympiad": {
+    slug: "inter-college-ai-ict-olympiad",
+    description: "The Inter-College AI & ICT Olympiad at BitFest 4.0: college students compete individually on artificial intelligence, ICT, computing fundamentals and logical problem-solving at KUET on 5 February 2027.",
+    lead: "College students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving.",
+    about: "College students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving. Organised by the IEEE Computer Society KUET Student Branch Chapter, it is held onsite at KUET on Friday, 5 February, from 10 am to 12 pm (two hours), for up to 100 students. Ranking is by score on the olympiad paper, with ties broken by completion time.",
     points: [
       { t: "Think", d: "Logical problems that reward clear reasoning." },
-      { t: "Compute", d: "Questions on computing fundamentals." },
+      { t: "Compute", d: "Questions on AI and computing fundamentals." },
+      { t: "Connect", d: "Information and communication technology in practice." },
+    ],
+    facts: [
+      { k: "Olympiad", v: "Fri 5 Feb 2027, 10 am – 12 pm" },
+      { k: "For", v: "College students, individual" },
+      { k: "Registration", v: "BDT 350 per person" },
+      { k: "Places", v: "100 students" },
+    ],
+    timeline: [
+      { when: "Soon", t: "Registration opens", d: "Register online as an individual." },
+      { when: "19 Jan", t: "Registration closes", d: "The list of students is locked." },
+      { when: "5 Feb", t: "Olympiad", d: "Two hours on the KUET campus, 10 am to 12 pm." },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+    ],
+    prizes: { total: 15, note: "Ranked on the score on the olympiad paper; ties broken by completion time." },
+    faqs: [
+      { q: "Who can take part?", a: "College students, individually. Full eligibility rules come with the rulebook." },
+      { q: "Is there a registration fee?", a: "BDT 350 per person." },
+      { q: "When and where is it?", a: "On Friday, 5 February 2027, from 10 am to 12 pm on the KUET campus." },
+      { q: "What does it cover?", a: "Artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving." },
+      { q: "How is it ranked?", a: "By score on the olympiad paper; ties are broken by completion time." },
+    ],
+    registerHref: "#", // [REGISTRATION FORM URL]
+    rulebookHref: "#", // [RULEBOOK PDF URL]
+  },
+  "inter-school-ai-ict-olympiad": {
+    slug: "inter-school-ai-ict-olympiad",
+    description: "The Inter-School AI & ICT Olympiad at BitFest 4.0: school students compete individually on artificial intelligence, ICT, computing fundamentals and logical problem-solving at KUET on 5 February 2027.",
+    lead: "School students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving.",
+    about: "School students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving. Organised by the IEEE Computer Society KUET Student Branch Chapter, it is held onsite at KUET on Friday, 5 February, from 10 am to 12 pm (two hours), for up to 100 students. Ranking is by score on the olympiad paper, with ties broken by completion time.",
+    points: [
+      { t: "Think", d: "Logical problems that reward clear reasoning." },
+      { t: "Compute", d: "Questions on AI and computing fundamentals." },
       { t: "Connect", d: "Information and communication technology in practice." },
     ],
     facts: [
@@ -213,10 +246,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 15, note: "Ranked on the score on the olympiad paper; ties broken by completion time." },
     faqs: [
-      { q: "Who can take part?", a: "School students, individually. [CLASSES ELIGIBLE]" },
-      { q: "Is there a registration fee?", a: "BDT 350 per person. [PAYMENT METHOD]" },
+      { q: "Who can take part?", a: "School students, individually. Full eligibility rules come with the rulebook." },
+      { q: "Is there a registration fee?", a: "BDT 350 per person." },
       { q: "When and where is it?", a: "On Friday, 5 February 2027, from 10 am to 12 pm on the KUET campus." },
-      { q: "What does it cover?", a: "Information and communication technology, computing fundamentals and logical problem-solving. [SYLLABUS]" },
+      { q: "What does it cover?", a: "Artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving." },
       { q: "How is it ranked?", a: "By score on the olympiad paper; ties are broken by completion time." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -328,7 +361,7 @@ export const eventPages: Record<string, EventPage> = {
     slug: "it-case",
     description: "The Tech Business Case Competition at BitFest 4.0: a written online round, then 10 teams defend their strategy before a jury at KUET on 6 February.",
     lead: "Analyse a technology business case and propose a strategy. A written online round selects 10 teams to present and defend it before a jury on Saturday, 6 February.",
-    about: "Participants analyse technology business scenarios and propose feasible, innovative and sustainable strategies, showing entrepreneurial thinking and decision-making. Run by the BitFest team, a written online round from 20 to 29 January selects 10 teams of three, who present and defend their strategy before a jury on Saturday, 6 February, from 10 am to 3 pm.",
+    about: "Participants analyse technology business scenarios and propose feasible, innovative and sustainable strategies, showing entrepreneurial thinking and decision-making. Run by the CSEFest team, a written online round from 20 to 29 January selects 10 teams of three, who present and defend their strategy before a jury on Saturday, 6 February, from 10 am to 3 pm.",
     points: [
       { t: "Analyse", d: "Find what the case is really about." },
       { t: "Model", d: "Build the numbers behind your strategy." },
@@ -426,7 +459,7 @@ export const eventPages: Record<string, EventPage> = {
     slug: "gaming",
     description: "Esports Gaming at BitFest 4.0: Valorant, FIFA and Clash Royale, with group stages and finals at KUET on 5 February.",
     lead: "Esports in three titles: Valorant, FIFA and Clash Royale. Group stages and finals run on Friday, 5 February, from 10 am to 5 pm.",
-    about: "Participants compete individually or in teams in selected video games, showing strategy, coordination, quick decisions and teamwork. Run by the BitFest team, the 2027 titles are Valorant (16 teams of five), FIFA (32 players) and Clash Royale (32 players), played on Friday, 5 February, from 10 am to 5 pm.",
+    about: "Participants compete individually or in teams in selected video games, showing strategy, coordination, quick decisions and teamwork. Run by the CSEFest team, the 2027 titles are Valorant (16 teams of five), FIFA (32 players) and Clash Royale (32 players), played on Friday, 5 February, from 10 am to 5 pm.",
     points: [
       { t: "Groups", d: "Every entry plays a group stage." },
       { t: "Knockouts", d: "The best go through to the bracket." },

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { events, fest, pad2 } from "@/lib/fest";
-import BitfestLogo from "@/components/redesign/ui/BitfestLogo";
+import { categories, fest } from "@/lib/fest";
 import KuetLogo from "@/components/redesign/ui/KuetLogo";
 import { Button } from "@/components/redesign/ui/Button";
 
@@ -12,12 +11,12 @@ import { Button } from "@/components/redesign/ui/Button";
 
 const HOME = [
   { href: "/#hero", label: "Home" },
-  { href: "/#schedule", label: "Dates" },
   { href: "/#gallery", label: "Gallery" },
   { href: "/#partners", label: "Partners" },
 ];
 
-function Panel({ slug, register, onPick }: { slug?: string; register: { href: string; label: string }; onPick?: () => void }) {
+/** `links`: the page links (Home, Dates…) in the foot. Off in the wide-screen panel, where they sit in the top bar. */
+function Panel({ slug, register, onPick, links = true }: { slug?: string; register: { href: string; label: string }; onPick?: () => void; links?: boolean }) {
   const list = useRef<HTMLElement>(null);
   // On short screens the list scrolls: bring the contest you are on into view inside it.
   useEffect(() => {
@@ -30,51 +29,47 @@ function Panel({ slug, register, onPick }: { slug?: string; register: { href: st
     <div className="es-ring flex h-full w-full">
       <div className="es-well flex min-h-0 w-full flex-col">
         <a href="/" onClick={onPick} aria-label={`${fest.name} ${fest.year}, KUET CSE Innovation Fest, home`} className="es-head flex flex-col items-start gap-3 px-4 pb-3 pt-4">
-          <span className="ml-1 flex items-center gap-3">
-            <BitfestLogo className="h-[42px] w-auto" />
-            <KuetLogo className="h-[36px] w-auto" />
-          </span>
-          {/* The landing page's name ticker, under the logo. */}
-          <span aria-hidden className="name-ticker flex">
-            <span className="name-ticker-win">
-              <span className="tk-mask">
-                <span className="name-ticker-row">
-                  {Array.from({ length: 4 }, (_, i) => <span key={i}>KUET CSE Innovation Fest<i /></span>)}
-                </span>
-              </span>
-            </span>
+          {/* Only KUET's crest up here: the BitFest logo sits on the hero's chip. */}
+          <span className="ml-1 flex items-center">
+            <KuetLogo className="h-[44px] w-auto" />
           </span>
         </a>
 
-        <nav ref={list} aria-label="Contests" data-lenis-prevent className="es-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-4">
-          <p className="flex items-center justify-between px-2 pb-2 pt-1 text-[12px] font-medium text-muted">
-            <span>Contests</span>
-            <span className="tabular-nums">{pad2(events.length)}</span>
-          </p>
-          <ul className="es-rail relative flex flex-col gap-0.5">
-            {events.map((e) => {
-              const here = e.slug === slug;
-              return (
-                <li key={e.slug} className="relative">
-                  <a href={here ? "#hero" : `/events/${e.slug}`} onClick={onPick} aria-current={here ? "page" : undefined} className="es-pin group relative flex flex-col gap-0.5 rounded-[10px] py-[9px] pl-9 pr-2" data-on={here}>
-                    <span aria-hidden className="es-dot" />
-                    <span className="text-[11.5px] tabular-nums text-muted">
-                      <span className={here ? "text-orange" : ""}>{e.kind}</span> · {e.day}
-                    </span>
-                    <span className={`text-[15px] font-semibold leading-[1.25] tracking-[-0.01em] transition-colors ${here ? "text-orange" : "text-cream-hi group-hover:text-ink"}`}>{e.name}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+        <nav ref={list} aria-label="Contests" data-lenis-prevent className="es-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-4">
+          {/* The 9 categories as headings (not links), each with its contests on its own short trace. */}
+          <div className="flex flex-col gap-3">
+            {categories.map((c, ci) => (
+              <section key={c.name} aria-label={c.name}>
+                <p className="flex items-baseline gap-2 px-2 pb-1 text-[12.5px] font-semibold text-soft">
+                  <span className="tabular-nums text-dim">{ci + 1}.</span>{c.name}
+                </p>
+                <ul className="es-rail relative flex flex-col gap-0.5">
+                  {c.events.map((e) => {
+                    const here = e.slug === slug;
+                    return (
+                      <li key={e.slug} className="relative">
+                        <a href={here ? "#hero" : `/events/${e.slug}`} onClick={onPick} aria-current={here ? "page" : undefined} className="es-pin group relative flex flex-col gap-0.5 rounded-[10px] py-[8px] pl-9 pr-2" data-on={here}>
+                          <span aria-hidden className="es-dot" />
+                          <span className={`text-[14.5px] font-semibold leading-[1.25] tracking-[-0.01em] transition-colors ${here ? "text-orange" : "text-cream-hi group-hover:text-ink"}`}>{e.name}</span>
+                          <span className="text-[11.5px] tabular-nums text-muted">{e.day === "Online" ? "Online" : `Final ${e.day}`}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
         </nav>
 
         <div className="es-foot flex flex-col gap-3.5 px-5 pb-5 pt-4">
-          <ul className="flex justify-between gap-2 text-[13px] font-medium">
-            {HOME.map((l) => (
-              <li key={l.href}><a href={l.href} onClick={onPick} className="text-muted transition-colors hover:text-ink">{l.label}</a></li>
-            ))}
-          </ul>
+          {links && (
+            <ul className="flex justify-between gap-2 text-[13px] font-medium">
+              {HOME.map((l) => (
+                <li key={l.href}><a href={l.href} onClick={onPick} className="text-muted transition-colors hover:text-ink">{l.label}</a></li>
+              ))}
+            </ul>
+          )}
           <Button href={register.href} size="sm" className="nav-btn es-cta">Register</Button>
         </div>
       </div>
@@ -126,15 +121,25 @@ export default function EventSidebar({ slug, register, mobileOnly = false }: { s
     <>
       {/* Wide screens: the panel stays put down the left. */}
       {!mobileOnly && (
-        <aside className="es-side fixed bottom-4 left-4 top-4 z-50 hidden w-[272px] lg:flex">
-          <Panel slug={slug} register={register} />
-        </aside>
+        <>
+          <aside className="es-side fixed bottom-4 left-4 top-4 z-50 hidden w-[272px] lg:flex">
+            <Panel slug={slug} register={register} links={false} />
+          </aside>
+          {/* The page links in a bar along the top, centred over the page to the panel's right. */}
+          <div className="pointer-events-none fixed left-[304px] right-0 top-4 z-40 hidden justify-center lg:flex">
+            <nav aria-label="Pages" className="es-topnav pointer-events-auto flex items-center gap-1 rounded-[14px] p-1.5">
+              {HOME.map((l) => (
+                <a key={l.href} href={l.href} className="rounded-[10px] px-4 py-2 text-[15px] font-medium text-soft transition-colors hover:bg-white/[0.06] hover:text-ink">{l.label}</a>
+              ))}
+            </nav>
+          </div>
+        </>
       )}
 
       {/* Phones and tablets: a top bar; the menu slides the same panel in. */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/95 lg:hidden">
         <div className="flex h-[72px] items-center justify-between px-6 md:px-14">
-          <a href="/" aria-label={`${fest.name} ${fest.year} home`} className="flex items-center gap-3"><BitfestLogo className="h-[40px] w-auto" /><KuetLogo className="h-[32px] w-auto" /></a>
+          <a href="/" aria-label={`${fest.name} ${fest.year} home`} className="flex items-center"><KuetLogo className="h-[40px] w-auto" /></a>
           <div className="flex items-center gap-3">
             <Button href={register.href} size="sm" className="nav-btn">Register</Button>
             <button ref={menuBtn} type="button" aria-expanded={open} aria-controls="event-menu" aria-label="Contests and pages" onClick={() => setOpen(true)} className="grid h-11 w-11 place-items-center rounded-[10px] border border-line-2 text-ink">

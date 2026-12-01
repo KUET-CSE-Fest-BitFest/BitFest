@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import HomeNav from "./HomeNav";
 import EventSidebar from "@/components/event/EventSidebar";
-import ContestCards from "./schedule/ContestCards";
 import PastGallery from "./gallery/Gallery";
 import Partners from "./Partners";
 import FinalCall from "./FinalCall";
@@ -15,12 +14,12 @@ export default function HomePage({ hero, nav = "top" }: { hero: ReactNode; nav?:
   return (
     <>
       {side ? (
-        <EventSidebar register={{ href: "#schedule", label: "Register" }} />
+        <EventSidebar register={{ href: "#register", label: "Register" }} />
       ) : (
         <>
           {/* Wide screens: the top nav. Phones and tablets: the contest pages' bar and slide-in menu. */}
           <div className="hidden lg:contents"><HomeNav /></div>
-          <EventSidebar mobileOnly register={{ href: "#schedule", label: "Register" }} />
+          <EventSidebar mobileOnly register={{ href: "#register", label: "Register" }} />
         </>
       )}
       {/* Wide screens with the side panel: the page sits to its right. */}
@@ -29,7 +28,7 @@ export default function HomePage({ hero, nav = "top" }: { hero: ReactNode; nav?:
       <main className="rd-main rd-main-home relative z-10 bg-bg">
         <BgStroke />
         {hero}
-        <ContestCards />
+        {/* The Key dates section (./schedule/ContestCards) is off for now. */}
         <PastGallery />
         <Partners />
         {/* The FAQ is off the landing page for now (./Faq). */}
