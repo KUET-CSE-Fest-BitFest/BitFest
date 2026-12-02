@@ -6,3 +6,11 @@ next-env.d.ts
 .next-prod
 .DS_Store
 .env*
+# The sponsorship proposal holds bank details and personal phone numbers: never commit it.
+BitFest4.0_Sponsorship_Proposal*.pdf
+BitFest 2025-*.zip
+
+# Local-only files
+BitFest_2027_Final_Proposal*.pdf
+.claude/
+k-minds-web/
