@@ -23,15 +23,17 @@ const NEAR = 2;
 /** Where photo k stands relative to photo i, the short way round: -HALF .. N - HALF - 1. */
 const offsetOf = (k: number, i: number) => ((k - i + N + HALF) % N) - HALF;
 
-export default function TeamsSlider() {
+/** `pausable`: adds a Pause button (the live site). */
+export default function TeamsSlider({ pausable = false, sizes = "(max-width: 767px) 88vw, min(68vw, 1000px)" }: { pausable?: boolean; sizes?: string } = {}) {
   // An endless count of steps; the photo in view is that count round the loop.
   const [pos, setPos] = useState(0);
   const i = ((pos % N) + N) % N;
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [loaded, setLoaded] = useState(() => new Set([0, 1, 2, N - 1]));
+  const [playing, setPlaying] = useState(true);
+  const focus = useRef(false);
   const root = useRef<HTMLDivElement>(null);
-  const hover = useRef(false);
   const touched = useRef(0);
   const justDragged = useRef(false);
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean; locked: boolean } | null>(null);
@@ -41,6 +43,9 @@ export default function TeamsSlider() {
     if (byHand) touched.current = Date.now();
   };
 
+  useEffect(() => {
+    if (pausable && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, [pausable]);
   // Once the page has finished loading and the browser is idle, fetch the first few photos in
   // advance, so the slider is ready by the time it is scrolled to.
   useEffect(() => {
@@ -62,7 +67,7 @@ export default function TeamsSlider() {
   }, [i]);
 
   useLiveTick(AUTO_MS, () => {
-    if (hover.current || drag.current || Date.now() - touched.current < AUTO_MS * 1.6) return;
+    if (!playing || (pausable && focus.current) || drag.current || Date.now() - touched.current < AUTO_MS * 1.6) return;
     go(pos + 1, false);
   }, root);
 
@@ -112,8 +117,8 @@ export default function TeamsSlider() {
       aria-roledescription="carousel"
       aria-label="BitFest 2025 teams"
       onKeyDown={onKey}
-      onPointerEnter={(e) => { if (e.pointerType === "mouse") hover.current = true; }}
-      onPointerLeave={() => { hover.current = false; }}
+      onFocus={() => { focus.current = true; }}
+      onBlur={() => { focus.current = false; }}
       className="ts-root flex flex-col gap-6"
     >
       <div
@@ -144,7 +149,7 @@ export default function TeamsSlider() {
                   <img
                     src={p.md}
                     srcSet={`${p.sm} 640w, ${p.md} 1080w, ${p.lg} 1600w`}
-                    sizes="(max-width: 767px) 88vw, min(68vw, 1000px)"
+                    sizes={sizes}
                     alt={p.caption}
                     draggable={false}
                     loading="eager"
@@ -169,7 +174,7 @@ export default function TeamsSlider() {
       {/* Caption and place on the left; the steps on the right. */}
       <div className="ts-caprow mx-auto flex items-center justify-between gap-6 px-6 md:px-0">
         <div className="flex min-w-0 flex-col gap-2">
-          <p key={i} aria-live="polite" className="ts-caption truncate text-[17px] font-medium tracking-[-0.01em] text-ink md:text-[19px]">{P[i].caption}</p>
+          <p key={i} aria-live={pausable ? (playing ? "off" : "polite") : Date.now() - touched.current < 1500 ? "polite" : "off"} className="ts-caption truncate text-[17px] font-medium tracking-[-0.01em] text-ink md:text-[19px]">{P[i].caption}</p>
           <div className="flex items-center gap-3">
             <span className="text-[13px] tabular-nums text-muted">{pad2(i + 1)} / {pad2(N)}</span>
             <span aria-hidden className="relative h-[2px] w-24 overflow-hidden rounded-full bg-rim/12 md:w-40">
@@ -178,6 +183,12 @@ export default function TeamsSlider() {
           </div>
         </div>
         <div className="flex shrink-0 gap-2">
+          {pausable && (
+            <button type="button" className="ts-play" onClick={() => { touched.current = 0; setPlaying((p) => !p); }}>
+              <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={playing ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7Z"} /></svg>
+              {playing ? "Pause" : "Play"}<span className="sr-only"> photos</span>
+            </button>
+          )}
           {[-1, 1].map((d) => (
             <button
               key={d}

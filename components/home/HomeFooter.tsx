@@ -55,7 +55,7 @@ export default function HomeFooter() {
     { h: "Fest", l: [["Key dates", "/#schedule"], ["Programme", "/#programme"], ["Gallery", "/#gallery"], ["Partners", "/#partners"], ["FAQ", "/#faq"]] },
     // Contest names link to their pages once those are public; until then they only light on hover.
     { h: "Contests", l: events.map((e) => [e.name, CONTEST_PAGES_LIVE ? eventHref(e) : "", isExternal(e) ? "ext" : ""]) },
-    { h: "Contact", l: [[fest.email, `mailto:${fest.email}`, ""], [fest.phone, `tel:${fest.phone.replace(/[^+\d]/g, "")}`, ""], ["Facebook", fest.facebook, "ext"], ["KUET, Khulna 9203", "https://www.kuet.ac.bd", "ext"]] },
+    { h: "Contact", l: [[fest.email, `mailto:${fest.email}`, ""], ["Facebook", fest.facebook, "ext"], ["KUET, Khulna 9203", "https://www.kuet.ac.bd", "ext"]] },
   ];
   return (
     <footer ref={ref} className="footer-reveal relative z-0 px-3 pb-3 pt-3 md:px-4 md:pb-4">
@@ -70,7 +70,7 @@ export default function HomeFooter() {
             <div className="flex flex-col gap-4">
               <span className="text-xl font-bold tracking-[0.04em]">BITFEST<span className="text-orange"> 4.0</span></span>
               <p className="max-w-[320px] leading-relaxed text-soft">
-                The 4th KUET CSE National Fest. Organised by the Department of Computer Science and Engineering, KUET, Khulna.
+                The 4th KUET CSE Innovation Festival 2027. Organised by the Department of Computer Science and Engineering, KUET, Khulna.
               </p>
             </div>
             {cols.map((c) => (

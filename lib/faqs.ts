@@ -11,7 +11,7 @@ export const GENERAL = "General";
 const general: { q: string; a: string }[] = [
   {
     q: "Who can take part?",
-    a: "University students from across Bangladesh, and school students in the ICT Olympiad. Some contests are individual (the two online AI competitions and the ICT Olympiad); teams run from two members (Three-Minute Thesis) to four (Soccer Bot and Capture the Flag). IUPC teams of three bring a coach, and esports entries go from solo FIFA and Clash Royale players to Valorant teams of five.",
+    a: "Everyone: school, college and university students, researchers, young professionals and participants from outside Bangladesh. The Inter-School and Inter-College AI & ICT Olympiads are for school and college students, and IUPC is for university teams. Some contests are individual (the two online AI competitions and the Olympiads); teams run from two members (Three-Minute Thesis) to four (Soccer Bot and Capture the Flag). IUPC teams of three bring a coach, and esports entries go from solo FIFA and NFS players to Valorant teams of five.",
   },
   {
     q: "When and where is it?",
@@ -39,7 +39,7 @@ const general: { q: string; a: string }[] = [
     : []),
   {
     q: "Who organises BitFest?",
-    a: "The CSE Association, Department of Computer Science and Engineering, KUET. Each competition is run by a student club or society under faculty supervision: SGIPC runs IUPC; the IEEE Computer Society KUET Student Branch Chapter runs AI-Driven Solutions and the Inter-College and Inter-School AI & ICT Olympiads; Bit2Byte the AI Hackathon; KMiNDS Three-Minute Thesis and the Datathon; HACK the Project Showcase, Line-Following Robot Competition and Soccer Bot; KCSC Capture the Flag; and the CSEFest team Imagine the Future with AI, the Tech Business Case Competition and Esports Gaming. Write to csefest@kuet.ac.bd.",
+    a: "The CSE Association, Department of Computer Science and Engineering, KUET. Each competition is run by a student club or society under faculty supervision: SGIPC runs IUPC; the IEEE Computer Society KUET Student Branch Chapter runs AI-Driven Solutions and the Inter-College and Inter-School AI & ICT Olympiads; Bit2Byte the AI Hackathon and Project Showcase; KMiNDS Three-Minute Thesis and the Datathon; HACK the Line-Following Robot Competition and Soccer Bot; KCSC Capture the Flag; and the CSEFest team Imagine the Future with AI, the Tech Business Case Competition and Gaming Tournament. Write to csefest@kuet.ac.bd.",
   },
 ];
 

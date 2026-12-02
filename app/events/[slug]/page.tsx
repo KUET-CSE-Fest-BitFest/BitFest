@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import EventPageLayout from "@/components/event/EventPageLayout";
+import EventPage from "@/components/site/EventPage";
 import { events, fest, CONTEST_PAGES_LIVE, ogImage } from "@/lib/fest";
 import { eventPages } from "@/lib/eventPages";
-import EventHero from "@/components/event/EventHero";
 
-// The contest heroes with live scenes (components/contests, soccer, datathon) are off for now: every
-// contest page opens with the same plain title block.
+// The contest heroes with live scenes (components/contests, soccer, datathon) and the dark contest page
+// (components/event) are off: every contest page is components/site/EventPage.
 
 /** Contests with their own social card in public/og; the rest use the festival's. */
 const OG = new Set(events.map((e) => e.slug));
@@ -41,5 +40,5 @@ export default async function ContestPage({ params }: { params: Promise<{ slug: 
   const e = events.find((x) => x.slug === slug);
   const page = eventPages[slug];
   if (!e || !page) notFound();
-  return <EventPageLayout page={page} name={e.name} hero={<EventHero slug={slug} lead={page.about.split(/(?<=\.)\s/)[0]} registerHref={page.registerHref} rulebookHref={page.rulebookHref} scene={null} />} />;
+  return <EventPage e={e} page={page} />;
 }

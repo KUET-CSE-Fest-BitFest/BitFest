@@ -12,7 +12,7 @@ export function EventWho({ slug, n }: { slug: string; n: string }) {
   const e = events.find((x) => x.slug === slug)!;
   const free = e.fee.includes("Free prelim");
   const entry =
-    e.slug === "gaming" ? "Valorant: teams of five. FIFA and Clash Royale: one player."
+    e.slug === "gaming" ? "Valorant: teams of five. FIFA and NFS: one player."
     : e.team === "1" ? "Individual. One person per entry."
     : `Team of up to ${e.team.replace(/^Up to /i, "").replace(" + coach", "")} members${e.team.includes("coach") ? ", plus one coach" : ""}.`;
   const rows = [
@@ -124,7 +124,7 @@ export function EventGlance({ slug, n }: { slug: string; n: string }) {
   const sub = "mt-1 text-[15px] font-normal leading-relaxed text-soft md:text-[16px]";
   // Team or alone, said simply.
   const team =
-    e.slug === "gaming" ? { v: <><span className={hi}>1 to 5</span> players</>, d: "Valorant: teams of five. FIFA and Clash Royale: play alone." }
+    e.slug === "gaming" ? { v: <><span className={hi}>1 to 5</span> players</>, d: "Valorant: teams of five. FIFA and NFS: play alone." }
     : e.team === "1" ? { v: <span className={hi}>Individual</span>, d: "One person per entry." }
     : e.team === "3 + coach" ? { v: <>Team of up to <span className={hi}>3</span></>, d: "Plus 1 coach." }
     : { v: <>Team of up to <span className={hi}>{e.team.replace(/^Up to /i, "")}</span></>, d: "Smaller teams are fine." };

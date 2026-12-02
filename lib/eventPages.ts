@@ -1,6 +1,6 @@
 // Content for each contest's own page, from the BitFest 4.0 sponsorship proposal (final): formats, dates,
 // team sizes, fees, capacities, prize totals and judging. Prize totals are kept but hidden on the site
-// (SHOW_PRIZES in lib/fest). Anything in [BRACKETS] is still a placeholder for the organizers.
+// (SHOW_PRIZES in lib/fest). Details the organizers have not given yet read "coming soon".
 import { about } from "./content";
 
 export type EventPage = {
@@ -45,10 +45,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 20, note: "Judged on relevance to Bangladesh, feasibility of the AI approach, expected impact and poster clarity." },
     faqs: [
-      { q: "Who can take part?", a: "Anyone eligible for BitFest, as an individual. [ELIGIBILITY]" },
-      { q: "Is there a registration fee?", a: "BDT 500 per person. [PAYMENT METHOD]" },
+      { q: "Who can take part?", a: "Anyone, as an individual." },
+      { q: "Is there a registration fee?", a: "BDT 500 per person. Payment details coming soon." },
       { q: "Do I need a working prototype?", a: "No. A practical proposal on a poster is enough; prototypes are not required." },
-      { q: "How do I submit?", a: "Online, by 25 January 2027. [SUBMISSION LINK AND POSTER FORMAT]" },
+      { q: "How do I submit?", a: "Online, by 25 January 2027. Submission link and poster format coming soon." },
       { q: "How is it judged?", a: "On relevance to Bangladesh, feasibility of the AI approach, expected impact and poster clarity." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -79,9 +79,9 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 100, note: "Judged on problem fit, technical depth, a working demo and the pitch." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of three." },
-      { q: "Is there a registration fee?", a: "The online preliminary is free. Teams selected for the final pay BDT 2,500. [PAYMENT METHOD]" },
-      { q: "What happens in the preliminary?", a: "[PRELIMINARY FORMAT]" },
+      { q: "Who can take part?", a: "Anyone, in teams of three." },
+      { q: "Is there a registration fee?", a: "The online preliminary is free. Teams selected for the final pay BDT 2,500. Payment details coming soon." },
+      { q: "What happens in the preliminary?", a: "Coming soon." },
       { q: "How long is the final?", a: "From 10 am to 7 pm on Friday, 5 February, with a prayer break from 1 to 2 pm." },
       { q: "How is it judged?", a: "On problem fit, technical depth, a working demo and the pitch." },
     ],
@@ -112,10 +112,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 10, note: "Judged on originality, depth of insight, plausibility and quality of writing." },
     faqs: [
-      { q: "Who can take part?", a: "Anyone eligible for BitFest, as an individual. [ELIGIBILITY]" },
-      { q: "Is there a registration fee?", a: "BDT 500 per person. [PAYMENT METHOD]" },
-      { q: "How long should the entry be?", a: "[WORD LIMIT AND FORMAT]" },
-      { q: "How do I submit?", a: "Online, by 25 January 2027. [SUBMISSION LINK]" },
+      { q: "Who can take part?", a: "Anyone, as an individual." },
+      { q: "Is there a registration fee?", a: "BDT 500 per person. Payment details coming soon." },
+      { q: "How long should the entry be?", a: "Coming soon." },
+      { q: "How do I submit?", a: "Online, by 25 January 2027. Submission link coming soon." },
       { q: "How is it judged?", a: "On originality, depth of insight, plausibility and quality of writing." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -125,7 +125,7 @@ export const eventPages: Record<string, EventPage> = {
     slug: "project-showcase",
     description: "Project Showcase at BitFest 4.0: teams of up to three exhibit working projects and prototypes to judges and visitors at KUET on 5 February.",
     lead: "An exhibition of working projects and prototypes. Teams of up to three demo to judges and visitors on Friday, 5 February.",
-    about: "Participants exhibit innovative projects, prototypes and technological solutions, showing creativity, originality, practical applications and potential impact on society. Run by HACK, teams of up to three demo to judges and visitors on Friday, 5 February, from 10 am to 5 pm.",
+    about: "Participants exhibit innovative projects, prototypes and technological solutions, showing creativity, originality, practical applications and potential impact on society. Run by Bit2Byte, teams of up to three demo to judges and visitors on Friday, 5 February, from 10 am to 5 pm.",
     points: [
       { t: "Build", d: "Bring a project or prototype that works." },
       { t: "Exhibit", d: "Demo it at your stall to judges and visitors." },
@@ -146,10 +146,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 50, note: "Judged on innovation, technical complexity, practicality and presentation." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of up to three." },
-      { q: "Is there a registration fee?", a: "BDT 1,500 per team. [PAYMENT METHOD]" },
+      { q: "Who can take part?", a: "Anyone, in teams of up to three." },
+      { q: "Is there a registration fee?", a: "BDT 1,500 per team. Payment details coming soon." },
       { q: "Software or hardware?", a: "Either: any working project, prototype or technological solution." },
-      { q: "What does a stall come with?", a: "A display board and power. [STALL SIZE]" },
+      { q: "What does a stall come with?", a: "A display board and power. Stall size coming soon." },
       { q: "How is it judged?", a: "On innovation, technical complexity, practicality and presentation." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -181,10 +181,10 @@ export const eventPages: Record<string, EventPage> = {
     prizes: { total: 170, note: "Ranked on problems solved, then total penalty time, under ICPC rules." },
     faqs: [
       { q: "Who can take part?", a: "Teams of three university students from across Bangladesh, each with a coach." },
-      { q: "Is there a registration fee?", a: "BDT 5,500 per team. [PAYMENT METHOD]" },
+      { q: "Is there a registration fee?", a: "BDT 5,500 per team. Payment details coming soon." },
       { q: "When is the contest?", a: "A mock contest at 3 pm on Friday, 5 February, then the five-hour main contest on Saturday, 6 February." },
       { q: "How are teams ranked?", a: "By problems solved, then by total penalty time, under ICPC rules." },
-      { q: "Which languages can we use?", a: "[ALLOWED LANGUAGES AND JUDGE DETAILS]" },
+      { q: "Which languages can we use?", a: "Coming soon." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
     rulebookHref: "#", // [RULEBOOK PDF URL]
@@ -279,10 +279,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 40, note: "Judged on clarity, engagement and impact within three minutes." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of two." },
-      { q: "Is there a registration fee?", a: "BDT 1,000 per team. [PAYMENT METHOD]" },
-      { q: "What research can we present?", a: "[ELIGIBLE RESEARCH]" },
-      { q: "What happens at three minutes?", a: "[TIME RULE]" },
+      { q: "Who can take part?", a: "Anyone, in teams of two." },
+      { q: "Is there a registration fee?", a: "BDT 1,000 per team. Payment details coming soon." },
+      { q: "What research can we present?", a: "Coming soon." },
+      { q: "What happens at three minutes?", a: "Coming soon." },
       { q: "How is it judged?", a: "On clarity, engagement and impact within three minutes." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -313,10 +313,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 100, note: "Judged first on the score on a hidden test set, then on approach and presentation." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of three." },
-      { q: "Where does the preliminary happen?", a: "Online, on a leaderboard platform, from 20 to 29 January 2027. [LINK TO THE COMPETITION PAGE]" },
+      { q: "Who can take part?", a: "Anyone, in teams of three." },
+      { q: "Where does the preliminary happen?", a: "Online, on a leaderboard platform, from 20 to 29 January 2027. Competition link coming soon." },
       { q: "Who goes to the final?", a: "The top 30 teams of the preliminary, announced on 31 January." },
-      { q: "Is there a registration fee?", a: "BDT 1,000 per team, paid at the preliminary. [PAYMENT METHOD]" },
+      { q: "Is there a registration fee?", a: "BDT 1,000 per team, paid at the preliminary. Payment details coming soon." },
       { q: "How is the final judged?", a: "First on your score on a hidden test set, then on your approach and presentation." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -348,10 +348,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 75, note: "Points from captured flags; ties broken by time." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of four." },
-      { q: "Is there a registration fee?", a: "The online preliminary is free. Teams selected for the final pay BDT 1,000. [PAYMENT METHOD]" },
+      { q: "Who can take part?", a: "Anyone, in teams of four." },
+      { q: "Is there a registration fee?", a: "The online preliminary is free. Teams selected for the final pay BDT 1,000. Payment details coming soon." },
       { q: "What are the categories?", a: "Cryptography, web security, digital forensics, reverse engineering and vulnerability analysis." },
-      { q: "What should we bring?", a: "[LAPTOPS, TOOLS AND NETWORK RULES]" },
+      { q: "What should we bring?", a: "Coming soon." },
       { q: "How are ties broken?", a: "By time: the team that reached the score first ranks higher." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -382,9 +382,9 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 100, note: "Judged on analysis, feasibility, financial reasoning and the final defence." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of three." },
-      { q: "Is there a registration fee?", a: "BDT 1,000 per team. [PAYMENT METHOD]" },
-      { q: "What is the written round?", a: "An online round from 20 to 29 January: a case to analyse in writing. [FORMAT AND LENGTH]" },
+      { q: "Who can take part?", a: "Anyone, in teams of three." },
+      { q: "Is there a registration fee?", a: "BDT 1,000 per team. Payment details coming soon." },
+      { q: "What is the written round?", a: "An online round from 20 to 29 January: a case to analyse in writing. Format and length coming soon." },
       { q: "Who goes to the final?", a: "The top 10 teams of the written round, announced on 31 January." },
       { q: "How is the final judged?", a: "On analysis, feasibility, financial reasoning and the final defence." },
     ],
@@ -416,10 +416,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 45, note: "Ranked on the fastest valid run and track completion." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of three." },
-      { q: "Is there a registration fee?", a: "BDT 2,000 per team. [PAYMENT METHOD]" },
-      { q: "What is the track like?", a: "A predefined line track. [TRACK SPECIFICATION]" },
-      { q: "Does the robot have to be autonomous?", a: "Yes: it follows the line on its own. [ROBOT RULES]" },
+      { q: "Who can take part?", a: "Anyone, in teams of three." },
+      { q: "Is there a registration fee?", a: "BDT 2,000 per team. Payment details coming soon." },
+      { q: "What is the track like?", a: "A predefined line track. Track specification coming soon." },
+      { q: "Does the robot have to be autonomous?", a: "Yes: it follows the line on its own. Full robot rules coming soon." },
       { q: "How is it decided?", a: "On the fastest valid run and track completion." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
@@ -446,20 +446,20 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 45, note: "Ranked on match results through the group stage and the knockout." },
     faqs: [
-      { q: "Who can take part?", a: "University students from across Bangladesh, in teams of four." },
-      { q: "Is there a registration fee?", a: "BDT 2,000 per team. [PAYMENT METHOD]" },
+      { q: "Who can take part?", a: "Anyone, in teams of four." },
+      { q: "Is there a registration fee?", a: "BDT 2,000 per team. Payment details coming soon." },
       { q: "When do matches happen?", a: "On Friday, 5 February 2027 at KUET: group matches first, then the knockout, with the finals ending by 5 pm." },
       { q: "How is it decided?", a: "On match results, through the group stage and then the knockout." },
-      { q: "Do we bring our own controller and batteries?", a: "[ANSWER]" },
+      { q: "Do we bring our own controller and batteries?", a: "Coming soon." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]
     rulebookHref: "#", // [RULEBOOK PDF URL]
   },
   gaming: {
     slug: "gaming",
-    description: "Esports Gaming at BitFest 4.0: Valorant, FIFA and Clash Royale, with group stages and finals at KUET on 5 February.",
-    lead: "Esports in three titles: Valorant, FIFA and Clash Royale. Group stages and finals run on Friday, 5 February, from 10 am to 5 pm.",
-    about: "Participants compete individually or in teams in selected video games, showing strategy, coordination, quick decisions and teamwork. Run by the CSEFest team, the 2027 titles are Valorant (16 teams of five), FIFA (32 players) and Clash Royale (32 players), played on Friday, 5 February, from 10 am to 5 pm.",
+    description: "The Gaming Tournament at BitFest 4.0: Valorant, FIFA and NFS, with group stages and finals at KUET on 5 February.",
+    lead: "Three titles: Valorant, FIFA and NFS. Group stages and finals run on Friday, 5 February, from 10 am to 5 pm.",
+    about: "Participants compete individually or in teams in selected video games, showing strategy, coordination, quick decisions and teamwork. Run by the CSEFest team, the 2027 titles are Valorant (16 teams of five), FIFA (32 players) and NFS (32 players), played on Friday, 5 February, from 10 am to 5 pm.",
     points: [
       { t: "Groups", d: "Every entry plays a group stage." },
       { t: "Knockouts", d: "The best go through to the bracket." },
@@ -467,7 +467,7 @@ export const eventPages: Record<string, EventPage> = {
     ],
     facts: [
       { k: "Finals", v: "Fri 5 Feb 2027" },
-      { k: "Titles", v: "Valorant · FIFA · Clash Royale" },
+      { k: "Titles", v: "Valorant · FIFA · NFS" },
       { k: "Registration", v: "From BDT 300 per player" },
       { k: "Entries", v: "80" },
     ],
@@ -480,10 +480,10 @@ export const eventPages: Record<string, EventPage> = {
     ],
     prizes: { total: 40, note: "Decided by match results under each title's tournament rules." },
     faqs: [
-      { q: "Which games?", a: "Valorant (16 teams of five), FIFA (32 players) and Clash Royale (32 players)." },
-      { q: "Is there a registration fee?", a: "Valorant BDT 1,500 per team; FIFA BDT 400 and Clash Royale BDT 300 per player. [PAYMENT METHOD]" },
-      { q: "Do we bring our own devices?", a: "[WHAT TO BRING]" },
-      { q: "Can I enter more than one title?", a: "[ANSWER]" },
+      { q: "Which games?", a: "Valorant (16 teams of five), FIFA (32 players) and NFS (32 players)." },
+      { q: "Is there a registration fee?", a: "Valorant BDT 1,500 per team; FIFA BDT 400 and NFS BDT 300 per player. Payment details coming soon." },
+      { q: "Do we bring our own devices?", a: "Coming soon." },
+      { q: "Can I enter more than one title?", a: "Coming soon." },
       { q: "How are matches decided?", a: "By results under each title's tournament rules." },
     ],
     registerHref: "#", // [REGISTRATION FORM URL]

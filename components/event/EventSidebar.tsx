@@ -28,7 +28,7 @@ function Panel({ slug, register, onPick, links = true }: { slug?: string; regist
   return (
     <div className="es-ring flex h-full w-full">
       <div className="es-well flex min-h-0 w-full flex-col">
-        <a href="/" onClick={onPick} aria-label={`${fest.name} ${fest.year}, KUET CSE Innovation Fest, home`} className="es-head flex flex-col items-start gap-3 px-4 pb-3 pt-4">
+        <a href="/" onClick={onPick} aria-label={`${fest.name} ${fest.year}, 4th KUET CSE Innovation Festival 2027, home`} className="es-head flex flex-col items-start gap-3 px-4 pb-3 pt-4">
           {/* Only KUET's crest up here: the BitFest logo sits on the hero's chip. */}
           <span className="ml-1 flex items-center">
             <KuetLogo className="h-[44px] w-auto" />

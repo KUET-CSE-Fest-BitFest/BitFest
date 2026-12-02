@@ -58,8 +58,8 @@ export default function HeroCentre() {
             <p className="text-[13px] font-medium text-cream/70 lg:text-[14px]">{fest.name} {fest.year} · {events.length} competitions</p>
             {/* The full name in capitals on two lines; the motto sits right under it as the subtitle. */}
             <div className="flex flex-col items-center gap-4 lg:gap-5">
-              <h1 className="whitespace-nowrap text-[clamp(30px,9.4vw,40px)] md:text-[clamp(40px,5.6vw,96px)] font-semibold uppercase leading-[0.95] tracking-[-0.035em]">
-                <span className="lx-ink-warm">KUET CSE</span><br /><span className="lx-ink-warm">Innovation Fest</span>
+              <h1 className="whitespace-nowrap text-[clamp(12px,3.6vw,40px)] md:text-[clamp(28px,3.6vw,72px)] font-semibold uppercase leading-[0.95] tracking-[-0.035em]">
+                <span className="lx-ink-warm">{fest.edition}</span>
               </h1>
               <p className="rd-motto text-balance text-[clamp(16px,1.5vw,22px)] font-semibold tracking-[-0.015em]">{fest.motto}</p>
             </div>

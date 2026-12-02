@@ -4,7 +4,7 @@ import HeroCloseup from "@/components/home/heroes/rebrand/HeroCloseup";
 import { festDescription } from "@/lib/fest";
 
 export const metadata: Metadata = {
-  title: "BitFest 4.0 · 4th KUET CSE Innovation Festival",
+  title: "BitFest 4.0 · 4th KUET CSE Innovation Festival 2027",
   description: festDescription,
   robots: { index: false },
 };
