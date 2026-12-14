@@ -33,6 +33,14 @@ export const fest = {
     of a cached old one; raise it whenever the cards are redrawn. */
 export const ogImage = (name: string) => `https://bitfest2027.vercel.app/og/${name}.jpg?v=6`;
 
+/** An event's banner (public/banners): 960px wide, and 1600px for large screens. Browsers keep these
+    for a week, so raise `v` whenever the banners are redrawn. */
+const bannerVersion = "?v=2";
+export const banner = (slug: string) => ({
+  src: `/banners/${slug}-md.webp${bannerVersion}`,
+  srcSet: `/banners/${slug}-md.webp${bannerVersion} 960w, /banners/${slug}.webp${bannerVersion} 1600w`,
+});
+
 export type FestEvent = {
   slug: string;
   name: string;

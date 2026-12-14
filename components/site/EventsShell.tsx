@@ -3,18 +3,24 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { categories, categoryId } from "@/lib/fest";
 import Drawer from "./Drawer";
-import Icon from "./Icons";
+import Icon, { type IconName } from "./Icons";
 
 /* The events section's frame: every event down the left beside the page (the panel that used to sit on
    the landing page). On phones and tablets it opens from an "All events" bar under the nav. */
 
+const CATEGORY_ICON: Record<string, IconName> = {
+  "Artificial Intelligence": "spark", Innovation: "bulb", Programming: "code", Research: "chart", "AI & ICT Olympiad": "medal",
+  Cybersecurity: "flag", Entrepreneurship: "case", Robotics: "robot", "Esports Gaming": "game",
+};
+
+/* One card per category: its hexagon, then its events on a trace, like the pins of the home page's chip. */
 function Tree({ slug }: { slug?: string }) {
   return (
     <div className="bf-tree">
-      <a href="/events" className="bf-tree-all" aria-current={slug ? undefined : "page"}>All events</a>
+      <a href="/events" className="bf-tree-all" aria-current={slug ? undefined : "page"}><Icon name="list" />All events</a>
       {categories.map((c) => (
-        <section key={c.name} aria-label={c.name}>
-          <a href={`/events#${categoryId(c.name)}`} className="bf-tree-cat">{c.name}</a>
+        <section key={c.name} aria-label={c.name} className="bf-tree-card" data-here={c.events.some((e) => e.slug === slug) || undefined}>
+          <a href={`/events#${categoryId(c.name)}`} className="bf-tree-cat"><span aria-hidden><Icon name={CATEGORY_ICON[c.name] ?? "spark"} size={18} /></span>{c.name}</a>
           <ul>
             {c.events.map((e) => (
               <li key={e.slug}>

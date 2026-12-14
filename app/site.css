@@ -309,21 +309,34 @@
 .bf-events { display: block; }
 .bf-side { display: none; }
 @media (min-width: 1024px) {
-  .bf-events { display: grid; grid-template-columns: 292px minmax(0, 1fr); align-items: start; }
+  .bf-events { display: grid; grid-template-columns: 308px minmax(0, 1fr); align-items: start; }
   .bf-side { position: sticky; top: var(--nav-h); display: block; height: calc(100svh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--color-line); background: var(--mint); scrollbar-width: thin; scrollbar-color: #a9cdbb transparent; }
   .bf-allbar { display: none; }
 }
 .bf-allbar { position: sticky; top: var(--nav-h); z-index: 30; background: var(--mint); border-bottom: 1px solid var(--color-line); }
 @media (min-width: 1024px) { .bf-allbar { position: static; } }
 .bf-allbar button { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 12px; padding-inline: 20px; font-weight: 600; color: var(--emerald-deep); }
-.bf-tree { padding: 20px 12px 32px; }
-.bf-tree-all { display: flex; min-height: 44px; align-items: center; padding-inline: 12px; border-radius: 8px; font-weight: 600; }
-.bf-tree h3, .bf-tree-cat { display: block; padding: 18px 12px 4px; font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--emerald); }
-.bf-tree li a { display: flex; min-height: 44px; flex-direction: column; justify-content: center; padding: 7px 12px; border-radius: 8px; font-size: 15.5px; line-height: 1.3; }
-.bf-tree li a small { margin-top: 2px; font-size: 13px; color: var(--color-muted); }
-.bf-tree a:hover { background: var(--mint-2); }
+.bf-tree { display: grid; gap: 12px; padding: 16px 14px 32px; }
+.bf-tree a { transition: background-color 0.15s ease, color 0.15s ease; }
+.bf-tree-all { display: flex; min-height: 48px; align-items: center; gap: 12px; padding-inline: 16px; border-radius: 12px; font-weight: 600; color: var(--emerald-deep); }
+.bf-tree-card { padding: 6px; border: 1px solid var(--color-line); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(6, 78, 59, 0.04); }
+.bf-tree-card[data-here] { border-color: var(--color-line-2); box-shadow: 0 8px 22px -12px rgba(6, 78, 59, 0.3); }
+.bf-tree-cat { display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 4px 8px 4px 6px; border-radius: 9px; font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--emerald-deep); }
+.bf-tree-cat > span { display: grid; flex: none; width: 36px; height: 32px; place-items: center; background: var(--mint-2); color: var(--emerald); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.bf-tree-card[data-here] .bf-tree-cat > span { background: var(--emerald); color: #fff; }
+/* The trace: down from the hexagon's middle (24px in), ending at the last event's node. */
+.bf-tree li { position: relative; padding-left: 42px; }
+.bf-tree li::before { content: ""; position: absolute; left: 23px; top: -8px; bottom: 0; width: 2px; background: var(--color-line); }
+.bf-tree li:last-child::before { bottom: auto; height: 26px; }
+.bf-tree li::after { content: ""; position: absolute; left: 19px; top: 15px; width: 10px; height: 10px; border: 2px solid var(--color-line-2); border-radius: 50%; background: #fff; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.bf-tree li:hover::after { border-color: var(--emerald); }
+.bf-tree li:has([aria-current])::after { border-color: var(--emerald); background: var(--emerald); box-shadow: 0 0 0 4px var(--mint-2); }
+.bf-tree li a { display: flex; min-height: 44px; flex-direction: column; justify-content: center; padding: 8px 6px 8px 10px; border-radius: 9px; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.bf-tree li a small { margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--color-muted); }
+.bf-tree a:hover { background: var(--mint); }
+.bf-tree-all:hover { background: var(--mint-2); }
 .bf-tree a[aria-current] { background: var(--emerald-deep); color: #fff; font-weight: 600; }
-.bf-tree a[aria-current] small { color: #cfe7db; font-weight: 400; }
+.bf-tree a[aria-current] small { color: #cfe7db; }
 .bf-ev { max-width: 1000px; margin-inline: auto; padding: 40px 20px 72px; }
 @media (min-width: 768px) { .bf-ev { padding: 64px 48px 96px; } }
 

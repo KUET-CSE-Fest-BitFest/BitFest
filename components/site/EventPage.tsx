@@ -1,6 +1,6 @@
 import { evaluation, feeLines, teamLine, whoCanEnter } from "@/lib/eventDetails";
 import { hasRulebook, registerCta, type EventPage as Page } from "@/lib/eventPages";
-import { categories, categoryId, eventSponsor, fest, money, PRIZES_ANNOUNCED, SHOW_PRIZES, type FestEvent } from "@/lib/fest";
+import { banner, categories, categoryId, eventSponsor, fest, money, PRIZES_ANNOUNCED, SHOW_PRIZES, type FestEvent } from "@/lib/fest";
 import ClubMark from "./ClubMark";
 import EventsShell from "./EventsShell";
 import Icon, { type IconName } from "./Icons";
@@ -53,7 +53,7 @@ export default function EventPage({ e, page }: { e: FestEvent; page: Page }) {
             {eventSponsor[e.slug] && <span className="bf-club" data-size="md" data-text><span>Sponsored by <b>{eventSponsor[e.slug]}</b></span></span>}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bf-ev-banner" src={`/banners/${e.slug}-md.webp`} srcSet={`/banners/${e.slug}-md.webp 960w, /banners/${e.slug}.webp 1600w`} sizes="(min-width: 1024px) 900px, 100vw" width={1600} height={900} alt="" />
+          <img className="bf-ev-banner" {...banner(e.slug)} sizes="(min-width: 1024px) 900px, 100vw" width={1600} height={900} alt="" />
           <p className="bf-ev-brief">{page.brief}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
             {live && <a href={cta.href} className="bf-btn">{cta.label}</a>}

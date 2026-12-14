@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import BitfestLogo from "@/components/redesign/ui/BitfestLogo";
 import { whoCanEnter } from "@/lib/eventDetails";
-import { categories, eventSponsor, events, isOnline, schedule, type FestEvent } from "@/lib/fest";
+import { banner, categories, eventSponsor, events, isOnline, schedule, type FestEvent } from "@/lib/fest";
 import ChipArt from "./ChipArt";
 import Icon from "./Icons";
 
@@ -44,7 +44,7 @@ function Banner({ e, show }: { e: FestEvent; show: boolean }) {
       <a href={e.href} className="bf-bn-art" tabIndex={-1} aria-hidden>
         {/* Drawn from the BitFest 2025 posters (public/banners); loaded as its turn comes. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {show && <img src={`/banners/${e.slug}-md.webp`} srcSet={`/banners/${e.slug}-md.webp 960w, /banners/${e.slug}.webp 1600w`} sizes="(min-width: 1240px) 450px, (min-width: 640px) 620px, 100vw" width={1600} height={900} alt="" decoding="async" />}
+        {show && <img {...banner(e.slug)} sizes="(min-width: 1240px) 450px, (min-width: 640px) 620px, 100vw" width={1600} height={900} alt="" decoding="async" />}
       </a>
       <div className="bf-bn-foot">
         <h3>{e.name}</h3>
