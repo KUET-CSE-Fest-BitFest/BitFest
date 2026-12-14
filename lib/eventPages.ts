@@ -7,11 +7,14 @@ export type EventPage = {
   slug: string;
   /** For search results and link previews. */
   description: string;
+  /** What you do in this contest, in one plain sentence: the line on its page. */
+  brief: string;
   lead: string;
   /** The About section's paragraph (the hero carries `lead`). */
   about: string;
   points: { t: string; d: string }[];
   facts: { k: string; v: string }[];
+  /** The dates after registration opens; `d` is a few words at most (a time, a number) or empty. */
   timeline: { when: string; t: string; d: string }[];
   /** Thousands of BDT. `places` (champion, 1st and 2nd runner-up) once the rulebook gives the split. */
   prizes: { total: number; places?: [number, number, number]; note: string };
@@ -24,6 +27,7 @@ export const eventPages: Record<string, EventPage> = {
   "ai-solutions": {
     slug: "ai-solutions",
     description: "AI-Driven Solutions for Bangladesh's Needs at BitFest 4.0: an individual online poster competition. Posters are due on 25 January 2027; winners are announced on 6 February.",
+    brief: "Find a real problem in Bangladesh and propose an AI solution on one poster. No prototype needed.",
     lead: "Find a real problem in Bangladesh and propose a practical AI solution to it. An individual online poster competition: posters are due on 25 January, and the winners are announced at the closing ceremony on 6 February.",
     about: "Participants identify real-life problems, unmet needs or opportunities for improvement in Bangladesh and propose practical AI-driven solutions. Working prototypes are not required. It runs online as an individual poster presentation, organised by the IEEE Computer Society: posters are due by 25 January 2027, and the winners are announced at the closing ceremony on Saturday, 6 February.",
     points: [
@@ -38,10 +42,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Entry", v: "Open" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register online as an individual." },
-      { when: "19 Jan", t: "Registration closes", d: "The entry list is locked." },
-      { when: "25 Jan", t: "Posters due", d: "Submit your poster online." },
-      { when: "6 Feb", t: "Winners announced", d: "At the festival's closing ceremony." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "25 Jan", t: "Posters due", d: "Submit online" },
+      { when: "6 Feb", t: "Winners announced", d: "At the closing ceremony" },
     ],
     prizes: { total: 20, note: "Judged on relevance to Bangladesh, feasibility of the AI approach, expected impact and poster clarity." },
     faqs: [
@@ -57,6 +60,7 @@ export const eventPages: Record<string, EventPage> = {
   "ai-hackathon": {
     slug: "ai-hackathon",
     description: "The AI Hackathon at BitFest 4.0: a free online preliminary, then 40 teams build working AI solutions at KUET on 5 February.",
+    brief: "Build a working AI solution to a given problem in one day, then pitch it to the judges.",
     lead: "Build a working AI solution in a day. A free online preliminary shortlists 40 teams for the onsite final on Friday, 5 February.",
     about: "Participants develop functional AI-based solutions to specified problems within a limited time, showing creativity, technical skill and practical implementation. Organised by Bit2Byte, the online preliminary runs from 20 to 29 January and is free to enter; 40 teams of three come to KUET for the onsite final on Friday, 5 February, from 10 am to 7 pm, with a prayer break from 1 to 2 pm.",
     points: [
@@ -71,11 +75,10 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "40" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register a team of three online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "20–29 Jan", t: "Online preliminary", d: "Free to enter." },
-      { when: "31 Jan", t: "Finalists announced", d: "40 teams are invited to KUET; BDT 2,500 per selected team." },
-      { when: "5 Feb", t: "Onsite final", d: "10 am to 7 pm, with a prayer break from 1 to 2 pm." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "20–29 Jan", t: "Online preliminary", d: "Free to enter" },
+      { when: "31 Jan", t: "Finalists announced", d: "40 teams" },
+      { when: "5 Feb", t: "Onsite final", d: "10 am – 7 pm" },
     ],
     prizes: { total: 100, note: "Judged on problem fit, technical depth, a working demo and the pitch." },
     faqs: [
@@ -91,6 +94,7 @@ export const eventPages: Record<string, EventPage> = {
   "imagine-ai": {
     slug: "imagine-ai",
     description: "Imagine the Future with AI at BitFest 4.0: an individual online writing competition. Entries are due on 25 January 2027; winners are announced on 6 February.",
+    brief: "Write about how AI could change life, society and the world.",
     lead: "Imagine what AI could do beyond today and write it down. An individual online writing competition: entries are due on 25 January, and the winners are announced at the closing ceremony on 6 February.",
     about: "Participants envision futuristic AI applications and present creative ideas on how artificial intelligence could transform human life, society and the world beyond today's technological capabilities. It runs online as an individual writing competition, organised by the CSEFest team: entries are due by 25 January 2027, and the winners are announced at the closing ceremony on Saturday, 6 February.",
     points: [
@@ -105,10 +109,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Entry", v: "Open" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register online as an individual." },
-      { when: "19 Jan", t: "Registration closes", d: "The entry list is locked." },
-      { when: "25 Jan", t: "Entries due", d: "Submit your writing online." },
-      { when: "6 Feb", t: "Winners announced", d: "At the festival's closing ceremony." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "25 Jan", t: "Entries due", d: "Submit online" },
+      { when: "6 Feb", t: "Winners announced", d: "At the closing ceremony" },
     ],
     prizes: { total: 10, note: "Judged on originality, depth of insight, plausibility and quality of writing." },
     faqs: [
@@ -124,6 +127,7 @@ export const eventPages: Record<string, EventPage> = {
   "project-showcase": {
     slug: "project-showcase",
     description: "Project Showcase at BitFest 4.0: teams of up to three exhibit working projects and prototypes to judges and visitors at KUET on 5 February.",
+    brief: "Show your working project or prototype to judges and visitors.",
     lead: "An exhibition of working projects and prototypes. Teams of up to three demo to judges and visitors on Friday, 5 February.",
     about: "Participants exhibit innovative projects, prototypes and technological solutions, showing creativity, originality, practical applications and potential impact on society. Run by Bit2Byte, teams of up to three demo to judges and visitors on Friday, 5 February, from 10 am to 5 pm.",
     points: [
@@ -138,11 +142,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "35" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register your team and project online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "5 Feb", t: "Exhibition opens", d: "Stalls open to judges and visitors at 10 am." },
-      { when: "5 Feb", t: "Judging ends", d: "Scores are in by 5 pm." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "5 Feb", t: "Exhibition and judging", d: "10 am – 5 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 50, note: "Judged on innovation, technical complexity, practicality and presentation." },
     faqs: [
@@ -158,6 +160,7 @@ export const eventPages: Record<string, EventPage> = {
   iupc: {
     slug: "iupc",
     description: "The Inter-University Programming Contest at BitFest 4.0: 140 teams of three with a coach, ICPC rules, a five-hour main contest at KUET on 6 February.",
+    brief: "University teams solve algorithmic problems in a five-hour contest under ICPC rules.",
     lead: "The flagship of BitFest. University teams solve algorithmic problems on an ICPC-style judge: a mock contest on Friday, then the five-hour main contest on Saturday, 6 February.",
     about: "University teams of three, each with a coach, compete to solve algorithmic and computational problems within a set time, showing programming skill, problem-solving and teamwork. Run by SGIPC on an ICPC-style judge, it opens with a mock contest at 3 pm on Friday, 5 February; the five-hour main contest runs on Saturday, 6 February. Teams rank by problems solved, then by total penalty time.",
     points: [
@@ -172,11 +175,10 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "140" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register a team of three and its coach online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "5 Feb", t: "Mock contest", d: "3 pm on the KUET campus: try the judge and the machines." },
-      { when: "6 Feb", t: "Main contest", d: "Five hours on an ICPC-style judge." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "5 Feb", t: "Mock contest", d: "3 pm" },
+      { when: "6 Feb", t: "Main contest", d: "Five hours" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 170, note: "Ranked on problems solved, then total penalty time, under ICPC rules." },
     faqs: [
@@ -192,6 +194,7 @@ export const eventPages: Record<string, EventPage> = {
   "inter-college-ai-ict-olympiad": {
     slug: "inter-college-ai-ict-olympiad",
     description: "The Inter-College AI & ICT Olympiad at BitFest 4.0: college students compete individually on artificial intelligence, ICT, computing fundamentals and logical problem-solving at KUET on 5 February 2027.",
+    brief: "A two-hour paper for college students on AI, ICT, computing and logical problem-solving.",
     lead: "College students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving.",
     about: "College students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving. Organised by the IEEE Computer Society KUET Student Branch Chapter, it is held onsite at KUET on Friday, 5 February, from 10 am to 12 pm (two hours), for up to 100 students. Ranking is by score on the olympiad paper, with ties broken by completion time.",
     points: [
@@ -206,10 +209,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Places", v: "100 students" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register online as an individual." },
-      { when: "19 Jan", t: "Registration closes", d: "The list of students is locked." },
-      { when: "5 Feb", t: "Olympiad", d: "Two hours on the KUET campus, 10 am to 12 pm." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "5 Feb", t: "Olympiad", d: "10 am – 12 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 15, note: "Ranked on the score on the olympiad paper; ties broken by completion time." },
     faqs: [
@@ -225,6 +227,7 @@ export const eventPages: Record<string, EventPage> = {
   "inter-school-ai-ict-olympiad": {
     slug: "inter-school-ai-ict-olympiad",
     description: "The Inter-School AI & ICT Olympiad at BitFest 4.0: school students compete individually on artificial intelligence, ICT, computing fundamentals and logical problem-solving at KUET on 5 February 2027.",
+    brief: "A two-hour paper for school students on AI, ICT, computing and logical problem-solving.",
     lead: "School students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving.",
     about: "School students compete individually on artificial intelligence, information and communication technology, computing fundamentals and logical problem-solving. Organised by the IEEE Computer Society KUET Student Branch Chapter, it is held onsite at KUET on Friday, 5 February, from 10 am to 12 pm (two hours), for up to 100 students. Ranking is by score on the olympiad paper, with ties broken by completion time.",
     points: [
@@ -239,10 +242,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Places", v: "100 students" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register online as an individual." },
-      { when: "19 Jan", t: "Registration closes", d: "The list of students is locked." },
-      { when: "5 Feb", t: "Olympiad", d: "Two hours on the KUET campus, 10 am to 12 pm." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "5 Feb", t: "Olympiad", d: "10 am – 12 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 15, note: "Ranked on the score on the olympiad paper; ties broken by completion time." },
     faqs: [
@@ -258,6 +260,7 @@ export const eventPages: Record<string, EventPage> = {
   "3mt": {
     slug: "3mt",
     description: "Three-Minute Thesis at BitFest 4.0: teams of two present their research in three minutes to a non-specialist audience at KUET on 6 February.",
+    brief: "Explain your research in three minutes to an audience outside your field.",
     lead: "Your research in three minutes. Teams of two explain their work and why it matters to a non-specialist audience on Saturday, 6 February.",
     about: "Participants present their research in just three minutes, communicating complex ideas, contributions and potential impact clearly to a non-specialist audience. Run by KMiNDS, teams of two present on Saturday, 6 February, from 10 am to 3 pm at KUET.",
     points: [
@@ -272,10 +275,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "30" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register a team of two online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "6 Feb", t: "Presentations", d: "10 am to 3 pm: three minutes per team." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "6 Feb", t: "Presentations", d: "10 am – 3 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 40, note: "Judged on clarity, engagement and impact within three minutes." },
     faqs: [
@@ -291,6 +293,7 @@ export const eventPages: Record<string, EventPage> = {
   datathon: {
     slug: "datathon",
     description: "The Datathon at BitFest 4.0: an online preliminary on real datasets, then the top 30 teams in an onsite final at KUET on 6 February.",
+    brief: "Turn real datasets into insights and solutions with statistics and machine learning.",
     lead: "Real datasets and a live leaderboard. An online preliminary selects the top 30 teams for the onsite final on Saturday, 6 February.",
     about: "Participants analyse datasets to uncover meaningful patterns, generate insights and build data-driven solutions with statistics, machine learning and visualisation. Run by KMiNDS, the online preliminary runs from 20 to 29 January, and the top 30 teams of three come to KUET for the onsite final on Saturday, 6 February, from 9 am to 3 pm.",
     points: [
@@ -305,11 +308,10 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "Top 30" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Form a team of three and register online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked for the preliminary." },
-      { when: "20–29 Jan", t: "Online preliminary", d: "On a leaderboard platform. BDT 1,000 per team is paid at this stage." },
-      { when: "31 Jan", t: "Finalists announced", d: "The top 30 teams are invited to KUET." },
-      { when: "6 Feb", t: "Onsite final", d: "9 am to 3 pm on the KUET campus." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "20–29 Jan", t: "Online preliminary", d: "On a leaderboard" },
+      { when: "31 Jan", t: "Finalists announced", d: "Top 30 teams" },
+      { when: "6 Feb", t: "Onsite final", d: "9 am – 3 pm" },
     ],
     prizes: { total: 100, note: "Judged first on the score on a hidden test set, then on approach and presentation." },
     faqs: [
@@ -325,6 +327,7 @@ export const eventPages: Record<string, EventPage> = {
   ctf: {
     slug: "ctf",
     description: "Capture the Flag at BitFest 4.0: a free online preliminary, then 40 teams of four on a live scoreboard at KUET on 6 February.",
+    brief: "Capture hidden flags in cryptography, web security, forensics, reverse engineering and vulnerability analysis.",
     lead: "Cybersecurity challenges on a live scoreboard. A free online preliminary shortlists 40 teams of four for the onsite final on Saturday, 6 February.",
     about: "Participants solve cybersecurity challenges in cryptography, web security, digital forensics, reverse engineering and vulnerability analysis in a controlled environment. Run by KCSC, a free online preliminary from 20 to 29 January shortlists 40 teams of four for the onsite final on a live scoreboard on Saturday, 6 February, from 10 am to 3 pm. Points come from captured flags; ties are broken by time.",
     points: [
@@ -339,12 +342,11 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "40" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register a team of four online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "20–29 Jan", t: "Online preliminary", d: "Free to enter." },
-      { when: "31 Jan", t: "Finalists announced", d: "40 teams are invited to KUET." },
-      { when: "6 Feb", t: "Onsite final", d: "10 am to 3 pm on a live scoreboard." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "20–29 Jan", t: "Online preliminary", d: "Free to enter" },
+      { when: "31 Jan", t: "Finalists announced", d: "40 teams" },
+      { when: "6 Feb", t: "Onsite final", d: "10 am – 3 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 75, note: "Points from captured flags; ties broken by time." },
     faqs: [
@@ -360,6 +362,7 @@ export const eventPages: Record<string, EventPage> = {
   "it-case": {
     slug: "it-case",
     description: "The Tech Business Case Competition at BitFest 4.0: a written online round, then 10 teams defend their strategy before a jury at KUET on 6 February.",
+    brief: "Solve a technology business case in writing, then defend your strategy before a jury.",
     lead: "Analyse a technology business case and propose a strategy. A written online round selects 10 teams to present and defend it before a jury on Saturday, 6 February.",
     about: "Participants analyse technology business scenarios and propose feasible, innovative and sustainable strategies, showing entrepreneurial thinking and decision-making. Run by the CSEFest team, a written online round from 20 to 29 January selects 10 teams of three, who present and defend their strategy before a jury on Saturday, 6 February, from 10 am to 3 pm.",
     points: [
@@ -374,11 +377,10 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "Top 10" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register a team of three online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "20–29 Jan", t: "Written round", d: "An online round: the case, analysed in writing." },
-      { when: "31 Jan", t: "Finalists announced", d: "The top 10 teams are invited to KUET." },
-      { when: "6 Feb", t: "Case final", d: "10 am to 3 pm: present and defend your strategy before the jury." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "20–29 Jan", t: "Written round", d: "Online" },
+      { when: "31 Jan", t: "Finalists announced", d: "Top 10 teams" },
+      { when: "6 Feb", t: "Case final", d: "10 am – 3 pm" },
     ],
     prizes: { total: 100, note: "Judged on analysis, feasibility, financial reasoning and the final defence." },
     faqs: [
@@ -394,6 +396,7 @@ export const eventPages: Record<string, EventPage> = {
   lfr: {
     slug: "lfr",
     description: "The Line-Following Robot Competition at BitFest 4.0: autonomous robots race a predefined track at KUET on 5 February.",
+    brief: "Build a robot that follows the track on its own. The fastest valid run wins.",
     lead: "Autonomous robots race a predefined track. Speed, accuracy and reliability decide it, on Friday, 5 February.",
     about: "Participants design and program autonomous robots that follow a line around a predefined track, competing on speed, accuracy and reliability. Run by HACK, timed runs and the knockout take place on Friday, 5 February, from 10 am to 5 pm; the fastest valid run wins.",
     points: [
@@ -408,11 +411,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "30" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register a team of three online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "5 Feb", t: "Timed runs", d: "Every robot runs the track from 10 am." },
-      { when: "5 Feb", t: "Knockout", d: "The fastest robots run again, done by 5 pm." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "5 Feb", t: "Timed runs and knockout", d: "10 am – 5 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 45, note: "Ranked on the fastest valid run and track completion." },
     faqs: [
@@ -428,6 +429,7 @@ export const eventPages: Record<string, EventPage> = {
   "soccer-bot": {
     slug: "soccer-bot",
     description: "Soccer Bot at BitFest 4.0: teams of four, group matches and knockouts on 5 February at KUET.",
+    brief: "Build a robot and drive it to win at soccer, from group matches to the final.",
     lead: "Robot soccer on a purpose-built field. Teams build and drive their robots through group matches and a knockout on Friday, 5 February.",
     about: "Participants build and control robots that play soccer matches, showing skill in robotics, control systems, strategy and teamwork. Run by HACK, group matches and the knockout take place on Friday, 5 February, from 10 am to 5 pm.",
     points: about.map((a) => ({ t: a.t, d: a.d })),
@@ -438,11 +440,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Onsite teams", v: "30" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register your team of four online." },
-      { when: "19 Jan", t: "Registration closes", d: "The team list is locked." },
-      { when: "5 Feb", t: "Group matches", d: "Teams play their group matches from 10 am." },
-      { when: "5 Feb", t: "Knockout and final", d: "The knockout, then the final, all done by 5 pm." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "5 Feb", t: "Group matches and knockout", d: "10 am – 5 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 45, note: "Ranked on match results through the group stage and the knockout." },
     faqs: [
@@ -458,6 +458,7 @@ export const eventPages: Record<string, EventPage> = {
   gaming: {
     slug: "gaming",
     description: "The Gaming Tournament at BitFest 4.0: Valorant, FIFA and NFS, with group stages and finals at KUET on 5 February.",
+    brief: "Compete in Valorant, FIFA or NFS, from group stages to the finals.",
     lead: "Three titles: Valorant, FIFA and NFS. Group stages and finals run on Friday, 5 February, from 10 am to 5 pm.",
     about: "Participants compete individually or in teams in selected video games, showing strategy, coordination, quick decisions and teamwork. Run by the CSEFest team, the 2027 titles are Valorant (16 teams of five), FIFA (32 players) and NFS (32 players), played on Friday, 5 February, from 10 am to 5 pm.",
     points: [
@@ -472,11 +473,9 @@ export const eventPages: Record<string, EventPage> = {
       { k: "Entries", v: "80" },
     ],
     timeline: [
-      { when: "Soon", t: "Registration opens", d: "Register for one of the three titles online." },
-      { when: "19 Jan", t: "Registration closes", d: "The entry list is locked." },
-      { when: "5 Feb", t: "Group stages", d: "All three titles, from 10 am." },
-      { when: "5 Feb", t: "Finals", d: "Done by 5 pm." },
-      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing, before CSE Night." },
+      { when: "19 Jan", t: "Registration closes", d: "" },
+      { when: "5 Feb", t: "Group stages and finals", d: "10 am – 5 pm" },
+      { when: "6 Feb", t: "Prize ceremony", d: "At the festival's closing" },
     ],
     prizes: { total: 40, note: "Decided by match results under each title's tournament rules." },
     faqs: [

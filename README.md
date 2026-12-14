@@ -13,10 +13,10 @@ npm run build && npm start
 ## Pages
 
 - `/`: the home page: live counts, important dates, the event chip and its banners, announcements, BitFest 2025 photos, About preview, questions, sponsors, register.
-- `/events`: every event in one table and the dates by event, with the event list down the side.
+- `/events`: every event, all together or one category at a time (`/events#robotics`), and the dates by event, with the event list down the side.
 - `/announcements`: every announcement; the home page shows the first three. Add one in `lib/announcements.ts`.
 - `/faq`: the general questions and each event's own (`lib/faqs.ts`, `lib/eventPages.ts`).
-- `/about`: the festival, why come to Khulna, how to reach KUET (train, bus, air) and photo credits.
+- `/about`: the festival, the CSE Association and clubs behind it, why come to Khulna, how to reach KUET (train, bus, air) and photo credits.
 - `/contact`: the organisers, the map, event coordinators (`lib/contact.ts`), questions and social links.
 - `/classic`, `/r4`, `/redesign`, `/redesign/centre`: earlier home pages, kept as backups and out of search results.
 - `/events/<slug>`: one page per contest (14 in all; slugs in `lib/fest.ts`).
@@ -40,7 +40,7 @@ npm run build && npm start
 The home page's participant and university counts come from `fest.countsUrl` in `lib/fest.ts`. Set it to a public URL
 that returns `{"participants": 833, "universities": 103}` (totals only, never personal data) and sends
 `Access-Control-Allow-Origin` for the site. The page reads it on load and every minute. Until it is set, the page shows `fest.sampleCounts`, sample figures (not real registrations), plus one for
-each visit made in that browser: set it before launch. The prize pool is `fest.prizePool`.
+each visit made in that browser: set it before launch. The prize pool is `fest.prizePool`, shown as "Coming soon" everywhere until `SHOW_PRIZES` is turned on.
 
 Content comes from the BitFest 4.0 sponsorship proposal (Department of CSE, KUET).
 

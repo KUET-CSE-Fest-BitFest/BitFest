@@ -116,6 +116,9 @@ export const categories: { name: string; events: FestEvent[] }[] = [...new Set(e
   events: events.filter((e) => e.kind === kind),
 }));
 
+/** A category's place in the address: /events#robotics. */
+export const categoryId = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-");
+
 export const isExternal = (e: FestEvent) => e.href === "#" && Boolean(OLD[e.slug]);
 
 // The roadmap: registration 7 Dec 2026 – 19 Jan 2027, online rounds 20–29 Jan (online-only entries due
@@ -192,12 +195,16 @@ export const prizes: Record<string, { top: [number, number, number] | null; extr
 );
 
 // BitFest 4.0's sponsors, in the organizers' order; logos in public/sponsors (from each sponsor's own site,
-// or supplied). `dark`: the logo has white lettering, so it sits on a dark tile.
-export const currentSponsors: { name: string; logo: string; w: number; h: number; href?: string; dark?: boolean }[] = [
+// or supplied). `dark`: the logo has white lettering, so it sits on a dark tile. A sponsor with no logo file yet
+// shows its name in type.
+export const currentSponsors: { name: string; logo?: string; w?: number; h?: number; href?: string; dark?: boolean }[] = [
   { name: "The Black Onion", logo: "/sponsors/the-black-onion.webp", w: 900, h: 103, href: "https://www.theblackonion.org/" },
   { name: "Phitron", logo: "/sponsors/phitron.webp", w: 800, h: 171, href: "https://phitron.io/" },
   { name: "West Zone Power Distribution Company Ltd. (WZPDCL)", logo: "/sponsors/wzpdcl.webp", w: 320, h: 320 },
   { name: "ConneQted Agents", logo: "/sponsors/conneqted-agents-ink.svg", w: 99, h: 49, href: "https://conneqtedagents.ai/" },
+  { name: "Teletalk", logo: "/sponsors/teletalk.webp", w: 235, h: 118, href: "https://www.teletalk.com.bd/bn/" },
+  { name: "Star Tech", logo: "/sponsors/star-tech.webp", w: 640, h: 282, href: "https://www.startech.com.bd/" },
+  { name: "Algo Oasis", logo: "/sponsors/algo-oasis-ink.svg", w: 1560, h: 296, href: "https://algo-oasis.com/" },
 ];
 
 // The clubs that run the events, with their own logos (public/clubs: from the clubs' LinkedIn pages, KMiNDS from

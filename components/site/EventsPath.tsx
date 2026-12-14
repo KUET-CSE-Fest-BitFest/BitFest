@@ -40,6 +40,7 @@ export default function EventsPath() {
 
     // The line through every dot. Each bend leaves and arrives upright, so alternate sides make an S.
     const layout = () => {
+      if (!el.isConnected) return; // a category was chosen before the fonts were ready
       const r = el.getBoundingClientRect();
       svg.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
       const pts = [...el.querySelectorAll<HTMLElement>(".bf-stop-dot")].map((d) => {
@@ -123,7 +124,7 @@ export default function EventsPath() {
       </svg>
       <ol className="bf-stops">
         {categories.map((c, i) => (
-          <li key={c.name} className="bf-stop" data-side={i % 2 ? "r" : "l"} id={c.name.toLowerCase().replace(/[^a-z]+/g, "-")}>
+          <li key={c.name} className="bf-stop" data-side={i % 2 ? "r" : "l"}>
             <span aria-hidden className="bf-stop-dot" />
             <span aria-hidden className="bf-stop-wire" />
             <div className="bf-stop-body">

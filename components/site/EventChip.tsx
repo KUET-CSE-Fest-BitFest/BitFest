@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import BitfestLogo from "@/components/redesign/ui/BitfestLogo";
 import { whoCanEnter } from "@/lib/eventDetails";
 import { categories, eventSponsor, events, isOnline, schedule, type FestEvent } from "@/lib/fest";
 import ChipArt from "./ChipArt";
 import Icon from "./Icons";
 
-/* The festival as one chip: 14 events wired to the BitFest logo. The lit event is on the card under it:
-   enough to decide whether to open its page. The chip steps through the events by itself; a choice by the visitor holds that event for 15 s, then it
+/* The festival as one chip: 14 events wired to the BitFest logo. The lit event is on the card joined to it
+   (under it on phones): enough to decide whether to open its page. The chip steps through the events by itself; a choice by the visitor holds that event for 15 s, then it
    carries on. It also waits while they point at it, tab into it, or look elsewhere. */
 
 const N = events.length;
@@ -22,7 +22,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** Keeps a time range on one line. */
 const whole = (t = "") => t.replace(/\d+ [ap]m( – \d+ [ap]m)?/g, (m) => m.replace(/ /g, " "));
-/** The fee as a pill; the event page has every part of it. */
+/** The fee in one short piece; the event page has every part of it. */
 const feePill = (e: FestEvent) => {
   if (e.slug === "gaming") return "From BDT 300";
   if (e.fee.includes("Free prelim")) return "Free prelim";
@@ -33,7 +33,7 @@ const teamPill = (e: FestEvent) => (e.slug === "gaming" ? "1–5 players" : e.te
 function Banner({ e, show }: { e: FestEvent; show: boolean }) {
   const final = schedule[e.slug]?.find((m) => m.kind === "final");
   const who = whoCanEnter(e).short;
-  const pills = [
+  const facts = [
     { k: isOnline(e) ? "Online, entries due" : "Final", v: isOnline(e) ? "Due 25 Jan" : `Final ${e.day}` },
     { k: "Team", v: teamPill(e) },
     { k: "Fee", v: feePill(e) },
@@ -46,19 +46,17 @@ function Banner({ e, show }: { e: FestEvent; show: boolean }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {show && <img src={`/banners/${e.slug}-md.webp`} srcSet={`/banners/${e.slug}-md.webp 960w, /banners/${e.slug}.webp 1600w`} sizes="(min-width: 1240px) 450px, (min-width: 640px) 620px, 100vw" width={1600} height={900} alt="" decoding="async" />}
       </a>
-      <dl className="bf-bn-pills">{pills.map((p) => <div key={p.k}><dt className="sr-only">{p.k}</dt><dd>{p.v}</dd></div>)}</dl>
       <div className="bf-bn-foot">
-        <div>
-          <h3>{e.name}</h3>
-          <p>{who === "Open to everyone" ? who : `For ${who.replace(/^./, (c) => c.toLowerCase())}`}. {isOnline(e) ? "Online only." : whole(final?.label ?? "") + "."}{eventSponsor[e.slug] && ` Sponsored by ${eventSponsor[e.slug]}.`}</p>
-        </div>
+        <h3>{e.name}</h3>
+        <dl className="bf-bn-facts">{facts.map((f) => <div key={f.k}><dt className="sr-only">{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
+        <p>{who === "Open to everyone" ? who : `For ${who.replace(/^./, (c) => c.toLowerCase())}`}. {isOnline(e) ? "Online only." : whole(final?.label ?? "") + "."}{eventSponsor[e.slug] && ` Sponsored by ${eventSponsor[e.slug]}.`}</p>
         <a href={e.href} className="bf-btn">View event<span className="sr-only">: {e.name}</span></a>
       </div>
     </>
   );
 }
 
-export default function EventChip({ counts, dates }: { counts: ReactNode; dates: ReactNode }) {
+export default function EventChip() {
   const [active, setActive] = useState(0);
   // The rosette behind the chip has 14 lobes: it turns one lobe for each event, the short way round.
   const [turn, setTurn] = useState(0);
@@ -144,10 +142,9 @@ export default function EventChip({ counts, dates }: { counts: ReactNode; dates:
   );
 
   return (
-    <div className="bf-stage">
-      {counts}
-      <section ref={root} id="events" aria-labelledby="events-h" className="bf-stage-chip">
-        <div className="bf-dp-head">
+    <section ref={root} id="events" aria-labelledby="events-h" className="bf-stage">
+      <div className="bf-stage-chip">
+        <div className="bf-stage-head">
           <h2 id="events-h">{N} events in {categories.length} categories</h2>
           <div className="bf-ps-ctl" role="group" aria-label="Event cards">
             <button type="button" aria-label="Previous event" onClick={() => choose(active - 1)}><Icon name="prev" /></button>
@@ -155,16 +152,16 @@ export default function EventChip({ counts, dates }: { counts: ReactNode; dates:
             <button type="button" aria-label="Next event" onClick={() => choose(active + 1)}><Icon name="next" /></button>
           </div>
         </div>
-          <div className="bf-chip" {...hold}>
-            <span aria-hidden className="bf-rosette"><span style={{ transform: `rotate(${turn * (360 / N)}deg)` }} /></span>
-            <ChipArt active={active} />
-            <div className="bf-chip-lid"><BitfestLogo tone="light" priority={false} className="bf-chip-logo" /></div>
-            <div role="tablist" aria-label="Events" aria-orientation="vertical" className="bf-chip-names" onKeyDown={onKey}>
-              {pins(0, HALF, "l")}
-              {pins(HALF, N, "r")}
-            </div>
+        <div className="bf-chip" {...hold}>
+          <span aria-hidden className="bf-rosette"><span style={{ transform: `rotate(${turn * (360 / N)}deg)` }} /></span>
+          <ChipArt active={active} />
+          <div className="bf-chip-lid"><BitfestLogo tone="light" priority={false} className="bf-chip-logo" /></div>
+          <div role="tablist" aria-label="Events" aria-orientation="vertical" className="bf-chip-names" onKeyDown={onKey}>
+            {pins(0, HALF, "l")}
+            {pins(HALF, N, "r")}
           </div>
-      </section>
+        </div>
+      </div>
       <div ref={card} className="bf-bn">
         <div className="bf-bn-stack" {...hold}>
           {events.map((e, i) => (
@@ -172,8 +169,7 @@ export default function EventChip({ counts, dates }: { counts: ReactNode; dates:
           ))}
         </div>
       </div>
-      {dates}
       <p className="sr-only" role="status">{said}</p>
-    </div>
+    </section>
   );
 }

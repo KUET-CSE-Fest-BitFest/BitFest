@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import CseAssociationLogo from "@/components/redesign/ui/CseAssociationLogo";
 import Icon, { type IconName } from "@/components/site/Icons";
 import MapCard from "@/components/site/MapCard";
-import SiteShell from "@/components/site/SiteShell";
-import { categories, events, fest, ogImage } from "@/lib/fest";
+import SiteShell, { Head } from "@/components/site/SiteShell";
+import { categories, clubLogos, events, fest, ogImage } from "@/lib/fest";
 import { campusPhoto, coaches, khulnaPhotos, trains, wayPhotos, type Photo } from "@/lib/khulna";
 
-/* The About page follows csefest.ruet.ac.bd/about section by section (title band, the festival, why come,
-   how to get here), with BitFest's content and theme, left-aligned on the full width like every other page. */
+/* The About page follows csefest.ruet.ac.bd/about section by section (title band, why come, how to get here, details),
+   plus the organisers' logos, with BitFest's content and theme, left-aligned on the full width like every other page. */
 
 const title = `About · ${fest.name} ${fest.year}`;
 const description = `About the ${fest.edition}, why to come to Khulna, and how to reach KUET by air, train or road.`;
@@ -19,11 +20,20 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [ogImage("home")] },
 };
 
+const LAST = [{ k: "Participants", v: "2,000+" }, { k: "Universities", v: "100" }, { k: "Visitors", v: "7,000" }];
+
+/** The clubs that run the events, each with its full name ("Hardware Acceleration Club of KUET (HACK)" and
+    "Bit2Byte (Software ... of KUET)" both give the long part). The CSEFest team is not a club. */
+const CLUBS = Object.entries(clubLogos).filter(([, c]) => c.short !== "CSEFest team").map(([name, c]) => {
+  const m = name.match(/^(.*) \((.*)\)$/);
+  return { ...c, full: !m ? name : m[2] === c.short ? m[1] : m[2] };
+});
+
 const WAYS: { icon: IconName; photo: Photo; title: string; text: string }[] = [
-  { icon: "plane", photo: wayPhotos.air, title: "By air", text: "Jashore Airport is about 57 km from campus. Flights from Dhaka take about 45 minutes; allow an hour and a half by road to KUET." },
-  { icon: "train", photo: wayPhotos.train, title: "By train", text: "Khulna Railway Station is 11 to 14 km from campus. From Dhaka, the Jahanabad Express takes about 3 h 45 min; the Sundarban and Chitra Express take 8 to 9 hours." },
-  { icon: "bus", photo: wayPhotos.road, title: "By road", text: "Coaches from Dhaka over the Padma Bridge take about 4–5 hours. Coming through Jashore, get off at Fulbarigate, 1.2 km from campus." },
-  { icon: "local", photo: wayPhotos.city, title: "Around the city", text: "Auto-rickshaws and easy bikes go everywhere. Tell the driver “KUET, Fulbarigate”." },
+  { icon: "plane", photo: wayPhotos.air, title: "By air", text: "Jashore Airport, about 57 km from campus. 45 minutes from Dhaka, then about 1.5 hours by road." },
+  { icon: "train", photo: wayPhotos.train, title: "By train", text: "Khulna Railway Station, 11–14 km from campus. From Dhaka: about 3 h 45 min on the Jahanabad Express, 8⁠–⁠9 hours on the Sundarban or Chitra." },
+  { icon: "bus", photo: wayPhotos.road, title: "By road", text: "4–5 hours from Dhaka over the Padma Bridge. Via Jashore, get off at Fulbarigate, 1.2 km from campus." },
+  { icon: "local", photo: wayPhotos.city, title: "Around the city", text: "Take an auto-rickshaw or easy bike and say “KUET, Fulbarigate”." },
 ];
 
 function Img({ p, sizes, className }: { p: Photo; sizes: string; className?: string }) {
@@ -38,13 +48,43 @@ export default function About() {
     <SiteShell>
       <header className="bf-band bf-band-title bf-band-left">
         <div className="bf-wrap">
-          <h1 className="bf-h1">About the {fest.edition} ({fest.name} {fest.year})</h1>
+          <h1 className="bf-h1">About {fest.name} {fest.year}</h1>
           <span aria-hidden className="bf-rule" />
-          <p className="bf-lead">Organised by the Department of Computer Science and Engineering, Khulna University of Engineering & Technology, {fest.name} {fest.year} brings {events.length} events in {categories.length} categories under the theme “{fest.motto}”, with online rounds in January and finals at KUET on {fest.dates}. The last edition, in January 2025, brought over 2,000 participants from 100 universities and drew 7,000 visitors.</p>
+          <p className="bf-lead">The {fest.edition}: {events.length} events in {categories.length} categories, with online rounds in January and finals at KUET on 5–6 February.</p>
+          <div className="bf-past">
+            <h2>Last edition, January 2025</h2>
+            <dl className="bf-counts">{LAST.map((x) => <div key={x.k}><dt>{x.k}</dt><dd>{x.v}</dd></div>)}</dl>
+          </div>
         </div>
       </header>
 
-      <section id="khulna" aria-labelledby="khulna-h" className="bf-band bf-band-left bf-mint">
+      <section id="family" aria-labelledby="family-h" className="bf-band bf-band-left bf-mint">
+        <div className="bf-wrap">
+          <h2 id="family-h" className="bf-h2">The BitFest family</h2>
+          <span aria-hidden className="bf-rule" />
+          <p className="bf-lead">Organised by the CSE Association with six student clubs of KUET.</p>
+          <div className="bf-family">
+            <div className="bf-family-lead">
+              <CseAssociationLogo tone="ink" className="bf-family-mark" alt="" />
+              <h3 className="sr-only">CSE Association</h3>
+              <p>Department of Computer Science and Engineering, KUET</p>
+            </div>
+            <ul>
+              {CLUBS.map((c) => (
+                <li key={c.short}>
+                  {/* Equal visual weight: width grows with the square root of the logo's proportions. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <span><img src={c.logo} width={c.w} height={c.h} alt="" loading="lazy" decoding="async" style={{ ["--lw" as string]: Math.sqrt(c.w / c.h).toFixed(3) }} /></span>
+                  <h3>{c.short}</h3>
+                  <p>{c.full}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="khulna" aria-labelledby="khulna-h" className="bf-band bf-band-left">
         <div className="bf-wrap">
           <h2 id="khulna-h" className="bf-h2">Why come to Khulna</h2>
           <span aria-hidden className="bf-rule" />
@@ -63,7 +103,7 @@ export default function About() {
         </div>
       </section>
 
-      <section id="reach" aria-labelledby="reach-h" className="bf-band bf-band-left">
+      <section id="reach" aria-labelledby="reach-h" className="bf-band bf-band-left bf-mint">
         <div className="bf-wrap">
           <h2 id="reach-h" className="bf-h2">How to get here</h2>
           <span aria-hidden className="bf-rule" />
@@ -86,9 +126,17 @@ export default function About() {
               </li>
             ))}
           </ul>
-          <p className="bf-note mt-6">Times are approximate: check with the airline, Bangladesh Railway or the coach operator before you travel. Questions about the venue? <a className="bf-inline" href="/contact">Contact the organisers</a>.</p>
+        </div>
+      </section>
 
-          <div className="bf-more">
+      {/* Laid out as the home page's Questions: the heading on the left, the list beside it. */}
+      <section id="details" aria-labelledby="details-h" className="bf-sec">
+        <div className="bf-wrap bf-faq">
+          <div>
+            <Head id="details-h" title="Travel details" sub="Times are approximate, so check before you travel." />
+            <a href="/contact" className="bf-link mt-4">Contact the organisers</a>
+          </div>
+          <div className="bf-more !mx-0 !mt-0 !max-w-none">
             <details>
               <summary>Train times from Dhaka</summary>
               <table className="bf-table">

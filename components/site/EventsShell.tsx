@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { categories } from "@/lib/fest";
+import { categories, categoryId } from "@/lib/fest";
 import Drawer from "./Drawer";
 import Icon from "./Icons";
 
@@ -14,7 +14,7 @@ function Tree({ slug }: { slug?: string }) {
       <a href="/events" className="bf-tree-all" aria-current={slug ? undefined : "page"}>All events</a>
       {categories.map((c) => (
         <section key={c.name} aria-label={c.name}>
-          <p className="bf-tree-cat">{c.name}</p>
+          <a href={`/events#${categoryId(c.name)}`} className="bf-tree-cat">{c.name}</a>
           <ul>
             {c.events.map((e) => (
               <li key={e.slug}>

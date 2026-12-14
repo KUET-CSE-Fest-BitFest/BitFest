@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import BitfestLogo from "@/components/redesign/ui/BitfestLogo";
+import CseAssociationLogo from "@/components/redesign/ui/CseAssociationLogo";
 import CseLogo from "@/components/redesign/ui/CseLogo";
 import KuetLogo from "@/components/redesign/ui/KuetLogo";
 import { fest } from "@/lib/fest";
@@ -10,9 +11,8 @@ import Drawer from "./Drawer";
 import Icon from "./Icons";
 
 /* The site's one navigation bar, the same six links in the same order on every page: brand on the left,
-   links in the middle, Register on the right. The CSE logo leads every page, with KUET; the BitFest logo follows,
-   except on the home page, where the chip carries it and the bar has the name in type; there the CSE
-   logo leads the title, and docks here as that scrolls away. Below 1200px the links move into a menu. */
+   links in the middle, Register on the right. KUET's crest leads every page, then the CSE logo, the CSE
+   Association and BitFest. On the home page the CSE logo leads the title, and docks here as that scrolls away. Below 1200px the links move into a menu. */
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -37,7 +37,7 @@ export default function SiteNav() {
   }, [path]);
   // On the home page, Schedule and Sponsors are sections of it: the bar marks the one being read.
   // - Sponsors, while its section crosses the upper part of the window.
-  // - Schedule (the dates beside the chip, on the first screen), once it is asked for with #dates and
+  // - Schedule (the dates in the ledger, on the first screen), once it is asked for with #dates and
   //   until it scrolls out of view; otherwise that first screen is Home.
   const [section, setSection] = useState<"" | "dates" | "sponsors">("");
   useEffect(() => {
@@ -73,13 +73,15 @@ export default function SiteNav() {
         <div className="bf-nav-in">
           <div className="bf-nav-brand">
             <a href="/" className="bf-brand" aria-label={`${fest.name} ${fest.year}, ${fest.edition}, home`}>
+              <KuetLogo className="bf-brand-kuet" />
+              <span aria-hidden className="bf-brand-bar" />
               <span className="bf-dock" data-on={path !== "/" || docked}>
                 <CseLogo alt="" className="bf-brand-cse" />
                 <span aria-hidden className="bf-brand-bar" />
               </span>
-              <KuetLogo className="bf-brand-kuet" />
-              <span aria-hidden className={`bf-brand-bar ${path === "/" ? "bf-brand-bar-name" : ""}`} />
-              {path === "/" ? <span className="bf-brand-name" translate="no">{fest.name} {fest.year}</span> : <BitfestLogo tone="ink" alt="" className="bf-brand-bit" />}
+              <CseAssociationLogo tone="ink" className="bf-brand-assoc" />
+              <span aria-hidden className="bf-brand-bar" />
+              <BitfestLogo tone="ink" alt="" className="bf-brand-bit" />
             </a>
           </div>
           <nav aria-label="Main" className="bf-nav-links">

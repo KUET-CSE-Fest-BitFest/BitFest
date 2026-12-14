@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fest } from "@/lib/fest";
+import { fest, SHOW_PRIZES } from "@/lib/fest";
 
-/* Participants and universities so far, and the prize pool.
+/* Participants and universities so far, and the prize pool ("Coming soon" while SHOW_PRIZES is off).
 
    With fest.countsUrl set, the counts come from there: a good reply replaces the figures and a failed
    refresh keeps them. Until then the page shows sample figures (fest.sampleCounts) that go up by one on
@@ -58,7 +58,7 @@ function useCounts() {
 export default function LiveCounts() {
   const { counts, ticked } = useCounts();
   const cells: { k: string; v?: string; unit?: string }[] = [
-    { k: "Prize pool", v: `${fest.prizePool}+`, unit: "BDT" },
+    { k: "Prize pool", v: SHOW_PRIZES ? `${fest.prizePool}+` : undefined, unit: "BDT" },
     { k: "Participants", v: counts.participants?.toLocaleString("en-US") },
     { k: "Universities", v: counts.universities?.toLocaleString("en-US") },
   ];
@@ -68,11 +68,11 @@ export default function LiveCounts() {
         {cells.map((c) => (
           <div key={c.k}>
             <dt>{c.k}</dt>
-            <dd data-soon={!c.v}><span key={c.unit ? c.k : c.v} className={!c.unit && ticked ? "bf-tick" : undefined}>{c.v ?? "Coming soon"}</span>{c.unit && <small> {c.unit}</small>}</dd>
+            <dd data-soon={!c.v}><span key={c.unit ? c.k : c.v} className={!c.unit && ticked ? "bf-tick" : undefined}>{c.v ?? "Coming soon"}</span>{c.v && c.unit && <small> {c.unit}</small>}</dd>
           </div>
         ))}
       </dl>
-      <p className="bf-nb">NB: the prize pool may change with sponsorship response.</p>
+      {SHOW_PRIZES && <p className="bf-nb">NB: the prize pool may change with sponsorship response.</p>}
     </div>
   );
 }

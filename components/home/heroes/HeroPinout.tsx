@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { events, fest, money, pad2 } from "@/lib/fest";
+import { events, fest, money, pad2, SHOW_PRIZES } from "@/lib/fest";
 import ContestLink from "@/components/ui/ContestLink";
 import { HeroActions } from "./shared";
 import ChipGlow, { type GlowId } from "./ChipGlow";
@@ -193,7 +193,7 @@ export default function HeroPinout({ glow = "orbit", seat = "float", lid = "meta
                 </h1>
                 {/* The date sits at the foot of the lid, centred under the title. */}
                 {/* The prize pool heads the lid, drawn like the date at its foot. */}
-                <p className="absolute inset-x-0 top-[7%] z-[4] text-[13px] font-medium tracking-[-0.005em] text-[#f2e6dc]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.35)] lg:text-[clamp(14px,1.15vw,18px)]"><span className="pool-shimmer font-semibold">{fest.prizePool} BDT</span> prize pool</p>
+                <p className="absolute inset-x-0 top-[7%] z-[4] text-[13px] font-medium tracking-[-0.005em] text-[#f2e6dc]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.35)] lg:text-[clamp(14px,1.15vw,18px)]"><span className="pool-shimmer font-semibold">{SHOW_PRIZES ? `${fest.prizePool} BDT` : "Coming soon:"}</span> prize pool</p>
                 <p className="absolute inset-x-0 bottom-[7%] z-[4] text-[13px] font-medium tracking-[-0.005em] text-[#f2e6dc]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.35)] lg:text-[clamp(14px,1.15vw,18px)]">{fest.dates}</p>
               </div>
             ) : (

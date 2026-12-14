@@ -5,9 +5,11 @@ import EventChip from "./EventChip";
 import Icon from "./Icons";
 import LiveCounts from "./LiveCounts";
 
-/* The first screen. The CSE logo and the festival's name are its one title. Under it, on the left, a slim row of counts and then the chip; on the
-   right, the important dates and the lit event's banner (phones: counts, chip, banner, dates). The bar's own CSE logo waits
-   until this one has scrolled away (SiteNav). */
+/* The first screen, in three tiers read from the top:
+   1. The name: the CSE logo, the festival's title, its motto and the dates on one line.
+   2. The ledger: two cards side by side, the counts and the important dates, in one format.
+   3. The events: the chip and the lit event's card, joined as one panel.
+   The bar's own CSE logo waits until this one has scrolled away (SiteNav). */
 export default function HomeHero() {
   return (
     <section id="hero" aria-label={`${fest.name} ${fest.year}`} className="bf-open">
@@ -18,14 +20,15 @@ export default function HomeHero() {
             <div className="bf-titlebox"><h1 className="bf-title">{fest.edition}</h1></div>
             <div className="bf-mast-sub">
               <p className="bf-motto">{fest.motto}</p>
-              <p className="bf-when">
-                <span><Icon name="calendar" />{fest.dates}</span>
-                <span><Icon name="pin" />{fest.venue}</span>
-              </p>
+              <p className="bf-when"><span><Icon name="calendar" />{fest.dates}</span></p>
             </div>
           </div>
         </header>
-        <EventChip counts={<LiveCounts />} dates={<DatePanel />} />
+        <div className="bf-ledger">
+          <LiveCounts />
+          <DatePanel />
+        </div>
+        <EventChip />
       </div>
     </section>
   );

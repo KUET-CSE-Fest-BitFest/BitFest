@@ -9,9 +9,9 @@ export const CHIP_SIZES: ChipSize[] = [
   { id: "xs", mid: 106, row: 54, chip: 64 },
   { id: "sm", mid: 132, row: 54, chip: 86 },
   { id: "md", mid: 240, row: 54, chip: 148 },
-  { id: "lg", mid: 336, row: 45, chip: 208 },
-  { id: "xl", mid: 420, row: 45, chip: 236 },
-  { id: "xxl", mid: 420, row: 64, chip: 296 },
+  { id: "lg", mid: 312, row: 54, chip: 212 },
+  { id: "xl", mid: 376, row: 54, chip: 244 },
+  { id: "xxl", mid: 392, row: 62, chip: 272 },
 ];
 const ROWS = 7;
 

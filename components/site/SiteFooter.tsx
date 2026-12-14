@@ -1,3 +1,4 @@
+import CseAssociationLogo from "@/components/redesign/ui/CseAssociationLogo";
 import CseLogo from "@/components/redesign/ui/CseLogo";
 import KuetLogo from "@/components/redesign/ui/KuetLogo";
 import Icon from "./Icons";
@@ -11,8 +12,9 @@ export default function SiteFooter() {
       <div className="bf-wrap">
         <div className="bf-foot-main">
           <div className="bf-foot-org">
-            <CseLogo alt="" priority={false} className="h-[56px] w-auto" />
             <KuetLogo className="h-[52px] w-auto" />
+            <CseLogo alt="" priority={false} className="h-[56px] w-auto" />
+            <CseAssociationLogo className="h-[52px] w-auto" />
             <p><b>Department of CSE, KUET</b><span>{fest.edition}</span></p>
           </div>
           <ul className="bf-foot-reach" aria-label="Contact">

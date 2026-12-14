@@ -37,9 +37,9 @@ export default function HomePage() {
           </div>
           <ul className="bf-logos mt-10">
             {currentSponsors.map((s) => {
-              // eslint-disable-next-line @next/next/no-img-element
               // Equal visual weight: width grows with the square root of the logo's proportions.
-              const img = <img src={s.logo} width={s.w} height={s.h} alt={s.name} loading="lazy" decoding="async" style={{ ["--lw" as string]: Math.sqrt(s.w / s.h).toFixed(3) }} />;
+              // eslint-disable-next-line @next/next/no-img-element
+              const img = !s.logo || !s.w || !s.h ? <span className="bf-logo-name" translate="no">{s.name}</span> : <img src={s.logo} width={s.w} height={s.h} alt={s.name} loading="lazy" decoding="async" style={{ ["--lw" as string]: Math.sqrt(s.w / s.h).toFixed(3) }} />;
               return (
                 <li key={s.name}>
                   {s.href ? <a href={s.href} target="_blank" rel="noreferrer">{img}<span className="sr-only"> (opens in a new tab)</span></a> : <span>{img}</span>}

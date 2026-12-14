@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { categories, fest } from "@/lib/fest";
+import { categories, fest, SHOW_PRIZES } from "@/lib/fest";
 import ChipGlow, { type GlowId } from "./ChipGlow";
 import WarmLight from "./rebrand/WarmLight";
 import PoolOdometer from "./PoolOdometer";
@@ -204,7 +204,7 @@ export default function HeroPinout({ glow = "orbit", seat = "float", lid = "meta
                 </span>
                 <p className="absolute inset-x-0 bottom-[7%] z-[4] whitespace-nowrap text-[5.4cqi] font-medium tracking-[-0.01em] text-cream/85 [filter:drop-shadow(0_2px_6px_rgba(3,10,20,0.9))_drop-shadow(0_0_18px_rgba(3,10,20,0.65))]">
                   {/* The prize pool stays on the chip even while the rest of the prize money is hidden. */}
-                  <PoolOdometer value={`${fest.prizePool} BDT`} className="text-[1.3em] font-semibold tracking-[-0.025em]" /> prize pool
+                  <PoolOdometer value={SHOW_PRIZES ? `${fest.prizePool} BDT` : "Coming soon:"} className="text-[1.3em] font-semibold tracking-[-0.025em]" /> prize pool
                 </p>
                 {/* The dates head the lid. */}
                 <p className="absolute inset-x-0 top-[7%] z-[4] text-[13px] font-medium tracking-[-0.005em] text-cream/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.35)] lg:text-[clamp(14px,1.15vw,18px)]">{fest.dates}</p>

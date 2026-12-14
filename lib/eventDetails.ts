@@ -31,11 +31,11 @@ export function participation(e: FestEvent): { kind: "Individual" | "Team"; deta
 
 /** The fee in plain words, one line per part: what is free, what is paid, and by whom. */
 export function feeLines(e: FestEvent): string[] {
-  if (e.slug === "gaming") return ["Valorant: BDT 1,500 per team", "FIFA: BDT 400 per person", "NFS: BDT 300 per person"];
+  if (e.slug === "gaming") return ["Valorant: BDT 1,500 / team", "FIFA: BDT 400 / person", "NFS: BDT 300 / person"];
   const bdt = e.fee.match(/BDT [\d,]*\d/)?.[0] ?? e.fee;
-  if (e.fee.includes("Free prelim")) return ["Preliminary: free", `Final: ${bdt} per team`];
-  if (e.fee.includes("paid at")) return [`${bdt} per team`, "Paid at the preliminary"];
-  return [e.fee.includes("per person") ? e.fee : `${bdt} per team`];
+  if (e.fee.includes("Free prelim")) return ["Preliminary: Free", `Final: ${bdt} / team`];
+  if (e.fee.includes("paid at")) return [`${bdt} / team`, "Paid at the preliminary"];
+  return [e.fee.includes("per person") ? `${bdt} / person` : `${bdt} / team`];
 }
 
 /** A short plain-English paragraph on who takes part and how, from the contest's own facts. */
@@ -73,8 +73,8 @@ export function whoCanEnter(e: FestEvent): { short: string; note: string } {
 
 /** Team size as a headline and a note. */
 export function teamLine(e: FestEvent) {
-  if (e.slug === "gaming") return { v: "1 to 5 players", d: "Valorant in teams of five; FIFA and NFS alone." };
-  if (e.team === "1") return { v: "Individual", d: "One person per entry." };
-  if (e.team === "3 + coach") return { v: "Up to 3 members", d: "Plus one coach." };
+  if (e.slug === "gaming") return { v: "1 to 5 players", d: "Valorant: teams of five. FIFA and NFS: solo." };
+  if (e.team === "1") return { v: "Individual", d: "" };
+  if (e.team === "3 + coach") return { v: "Up to 3 members", d: "Plus one coach" };
   return { v: `Up to ${e.team.replace(/^Up to /i, "")} members`, d: "" };
 }

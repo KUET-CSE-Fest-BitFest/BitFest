@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import EventsPath from "@/components/site/EventsPath";
+import EventsBrowser from "@/components/site/EventsBrowser";
 import EventsShell from "@/components/site/EventsShell";
 import ImportantDates from "@/components/site/ImportantDates";
 import SiteShell from "@/components/site/SiteShell";
@@ -24,7 +24,7 @@ export default function Events() {
           <h1 className="bf-h1">Events</h1>
           <span aria-hidden className="bf-rule" />
           <p className="bf-lead mt-6">{events.length} events in {categories.length} categories. Finals are on the KUET campus on {fest.dates}; two events run entirely online.</p>
-          <EventsPath />
+          <EventsBrowser />
           <ImportantDates />
         </div>
       </EventsShell>
